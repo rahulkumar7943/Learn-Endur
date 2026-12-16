@@ -336,6 +336,40 @@ select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}.glass{clip-path:none;backdrop-filter:none}.reveal.pending{opacity:1;translate:none}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.card,.subbar{background:var(--surface-solid);backdrop-filter:none}.top,.tabs,.phonebar{background:var(--frame);backdrop-filter:none}.glows{display:none}}
+/* spotlight, popups, blur, equal cards */
+:root{--blur:24px}
+.scrim{background:color-mix(in srgb,var(--frame) 30%,transparent);-webkit-backdrop-filter:blur(calc(var(--blur)*.6));backdrop-filter:blur(calc(var(--blur)*.6))}
+.panel{background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.8);backdrop-filter:blur(var(--blur)) saturate(1.8)}
+.top,.phonebar{-webkit-backdrop-filter:blur(var(--blur)) saturate(1.8);backdrop-filter:blur(var(--blur)) saturate(1.8)}
+@media (min-width:701px){.card{-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);backdrop-filter:blur(var(--blur)) saturate(1.5)}}
+.spanel{top:13vh;width:min(800px,calc(100% - 32px));border-radius:26px;overflow:hidden}
+.sp-top{padding:12px 12px 12px 22px}.sp-top .field{font-size:1.375rem;border:0;background:transparent}
+.sp-main{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+.sp-prev{border-left:1px solid var(--line);padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sp-prev p{font-size:.875rem;color:var(--text-2)}
+.sopt.active{background:var(--frame-3);box-shadow:none}.sopt.active,.sopt.active *{color:#fff}.sopt.active .tile{background:rgba(255,255,255,.16)}.sopt.active mark{background:none;text-decoration:underline}
+.cats:not(.single){align-items:stretch}.cats:not(.single) .cat{height:440px;display:flex;flex-direction:column}
+.cats:not(.single) .rows{flex:1;min-height:0;overflow:hidden}
+.cats:not(.single) .rows.clip{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.cats:not(.single) .row-x svg{rotate:-90deg}.cat-all{margin-top:12px;justify-content:center;flex:none}
+.cpanel,.setpanel{top:50%;left:50%;translate:-50% -50%;scale:.96;border-radius:24px;transition:opacity 150ms,scale 150ms,visibility 0s linear 150ms}
+.cpanel.open,.setpanel.open{opacity:1;visibility:visible;scale:1;transition:opacity 200ms,scale 200ms var(--ease-out),visibility 0s}
+.cpanel{width:min(640px,calc(100% - 32px));max-height:80vh;max-height:80dvh}
+.cp-head{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid var(--line)}.cp-head h2{flex:1;font:500 1.375rem var(--serif)}
+.cp-body{overflow-y:auto;min-height:0;padding:12px 16px 20px;overscroll-behavior:contain}
+.setpanel{width:min(340px,calc(100% - 32px));padding:24px;gap:14px}
+.setpanel label{display:flex;justify-content:space-between;font-weight:600}.setpanel input{width:100%;accent-color:var(--focus);min-height:32px}.setpanel p{font-size:.8125rem;color:var(--muted)}
+#btnTheme svg{color:#C9D6FF;animation:spin 400ms var(--spring)}[data-theme="dark"] #btnTheme svg{color:#FFC857}
+@keyframes spin{from{rotate:-90deg;scale:.5}}
+[data-theme="dark"] .logo .mark{background:linear-gradient(145deg,#2A6279,#102F3C);color:#F6D69E;box-shadow:inset 0 0 0 1px rgba(246,214,158,.45),0 0 14px -4px rgba(246,214,158,.55)}
+@media (max-width:700px){.sp-main{grid-template-columns:minmax(0,1fr)}.sp-prev{display:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.panel{background:var(--panel)}.panel,.scrim,.top,.phonebar,.card{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:700px){
+.spanel{top:auto;left:12px;right:12px;width:auto;height:auto;translate:0 0;border-radius:26px;bottom:calc(var(--kb,0px) + 12px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 72px)}
+.spanel .sp-main{flex:1 1 auto}
+.spanel .sp-top{order:2;border-bottom:0;border-top:1px solid var(--line)}
+.spanel .sp-keys{display:none}
+}
 </style>
 </head>
 <body class="v-home">
@@ -354,6 +388,7 @@ select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
  </nav>
  <button class="searchfield" id="btnSearch" type="button" aria-label="Search topics and terms" aria-keyshortcuts="Control+K"><i data-lucide="search" class="ic">⌕</i><span>Search topics and terms</span><kbd id="kbdK">Ctrl K</kbd></button>
  <div class="today"><span id="todayTxt">Today 0 of 3</span><div class="bar" role="progressbar" aria-label="Today's goal" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="todayBar"></span></div></div>
+ <button class="iconbtn" id="btnSet" type="button" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
  <button class="iconbtn theme" id="btnTheme" type="button" aria-label="Switch to dark theme"><i data-lucide="moon" class="ic" id="themeIc">◐</i></button>
 </div></header>
 <div class="tabs on-frame"><div class="wrap"><div class="tablist" role="tablist" id="tablist" aria-label="Parts"></div></div></div>
@@ -366,6 +401,7 @@ select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
 </footer>
 <nav class="phonebar on-frame" aria-label="Quick actions">
  <button type="button" id="pbHome" data-go="#/"><i data-lucide="house" class="ic">⌂</i>Home</button>
+ <button type="button" id="pbRoadmap" data-go="#/roadmap"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Roadmap</button>
  <button type="button" id="pbSearch"><i data-lucide="search" class="ic">⌕</i>Search</button>
  <button type="button" id="pbIndex"><i data-lucide="list" class="ic">≡</i>Index</button>
 </nav>
@@ -374,7 +410,7 @@ select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
  <div class="sp-top"><i data-lucide="search" class="ic">⌕</i><label for="sq" class="vh">Search</label>
   <input id="sq" class="field" type="text" inputmode="search" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="sres" aria-autocomplete="list" placeholder="Search topics, sections, tables and terms" autocomplete="off" spellcheck="false">
   <button class="iconbtn" type="button" id="sClose" aria-label="Close search"><i data-lucide="x" class="ic">×</i></button></div>
- <div class="sp-body" id="sres" role="listbox" aria-label="Search results"></div>
+ <div class="sp-main"><div class="sp-body" id="sres" role="listbox" aria-label="Search results"></div><div class="sp-prev" id="sprev" aria-hidden="true"></div></div>
  <div class="sp-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Clear, then close</span></div>
 </section>
 <aside class="panel drawer" id="indexPanel" role="dialog" aria-modal="true" aria-labelledby="idxH" inert>
@@ -387,6 +423,8 @@ select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
  <div class="dr-filter"><i data-lucide="filter" class="ic">⌕</i><label for="libQ" class="vh">Filter terms</label><input id="libQ" class="field" type="text" placeholder="Filter terms" autocomplete="off" spellcheck="false"></div>
  <div class="dr-body" id="libBody"></div>
 </aside>
+<section class="panel cpanel" id="catPanel" role="dialog" aria-modal="true" aria-label="Topics" inert></section>
+<section class="panel setpanel" id="setPanel" role="dialog" aria-modal="true" aria-labelledby="setH" inert><h2 id="setH">Settings</h2><label for="blurR">Background blur <output id="blurO"></output></label><input type="range" id="blurR" min="0" max="40" step="2"><p>Applies to search, popups, cards and bars.</p><button type="button" class="btn ghost sm" id="setX">Done</button></section>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
 (() => {
@@ -1490,8 +1528,8 @@ function route(h){h=typeof h==='string'?h:curPath;const p=h.replace(/^#\/?/,'').
  if(p[0]==='item'&&p[1])return showItem(p[1],p[2]);
  if(p[0]&&p[0].startsWith('practice'))return showPractice((h.split('m=')[1]||'').trim());
  if(p[0]==='track'&&p[1])return showHome(p[1]);
- if(p[0]==='roadmap'){showHome('all',true);return requestAnimationFrame(()=>{const el=$('.sechead');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-140,behavior:reduced()?'auto':'smooth'});});}
- showHome('all');}
+ if(p[0]==='roadmap'){rmLock=Date.now()+900;showHome('all',true);setNav();return requestAnimationFrame(()=>{const el=$('.sechead');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-140,behavior:reduced()?'auto':'smooth'});});}
+ rmLock=0;showHome('all');setNav();}
 
 /* ---------- tabs ---------- */
 const TABS=[ALL,...CATS], tablist=$('#tablist'), main=$('#main');
@@ -1515,7 +1553,7 @@ function homeShell(){return `<section class="hero" id="hero" aria-labelledby="he
 function catCard(c){const its=ITEMS.filter(i=>i.cat===c.id);
  return `<section class="card cat reveal" style="${cv(c.id)}" data-cat="${c.id}" aria-labelledby="h-${c.id}"><header class="cat-h"><span class="tile lg solid">${ic(c.icon,c.fb)}</span><div class="cat-hx"><h3 id="h-${c.id}">${c.name}</h3><span class="cat-count" data-count></span></div>
  ${curTab==='all'?`<button type="button" class="cat-open" data-tab-go="${c.id}" aria-label="Show only ${c.name}">${ic('arrow-right','→')}</button>`:''}</header>
- <div class="bar" role="progressbar" aria-label="${c.name} progress" aria-valuemin="0" aria-valuemax="100"><span data-bar></span></div><ol class="rows">${its.map(rowHTML).join('')}</ol></section>`;}
+ <div class="bar" role="progressbar" aria-label="${c.name} progress" aria-valuemin="0" aria-valuemax="100"><span data-bar></span></div><ol class="rows">${its.map(rowHTML).join('')}</ol>${curTab==='all'?`<button type="button" class="btn ghost sm cat-all" data-pop>View all ${its.length} topics</button>`:''}</section>`;}
 function rowHTML(it){const st=status(it);
  return `<li class="row st-${st}" data-id="${it.id}"><span class="dot" aria-hidden="true"></span><div class="row-box"><div class="row-line">
  <button type="button" class="row-main" data-expand aria-expanded="false" aria-controls="more-${it.id}"><span class="tile">${ic(it.icon,it.fb)}</span><span class="row-tx"><span class="row-code">${it.code}<span class="stat-badge" data-status data-st="${st}">${statusHTML(st)}</span></span><span class="row-title">${esc(it.title)}</span><span class="row-meta">${it.mins} min · ${esc(it.sub)}</span></span></button>
@@ -1524,7 +1562,7 @@ function rowHTML(it){const st=status(it);
 function applyTab(id){curTab=id;const c=cat(id);updateTabs();$('#hero').style.setProperty('--hc',`var(--cb-${id})`);
  $('#heroH').innerHTML=c.h;$('#heroP').textContent=c.p;$$('.chip').forEach(ch=>ch.setAttribute('aria-pressed',ch.dataset.tabGo===id));
  $('#gridTitle').textContent=id==='all'?'Roadmap':c.name;const cats=$('#cats');cats.classList.toggle('single',id!=='all');
- cats.innerHTML=(id==='all'?CATS:[c]).map(catCard).join('');refreshAll();setupReveal();icons();}
+ cats.innerHTML=(id==='all'?CATS:[c]).map(catCard).join('');refreshAll();setupReveal();icons();clip();}
 function showHome(tab,silent){tab=cat(tab)?tab:'all';
  if(view!=='home'){view='home';curItem=null;document.body.className='v-home';main.innerHTML=homeShell();$('#subbar').classList.remove('show');$('#subbar').setAttribute('inert','');$('#readbar').style.scale='0 1';
   document.title='Endur Track · OpenLink Endur';setNav();applyTab(tab);window.scrollTo(0,0);}
@@ -1548,8 +1586,11 @@ function refreshAll(){
  const hb=$('#ihead [data-status]');if(hb&&curItem){const st=status(curItem);hb.dataset.st=st;hb.innerHTML=statusHTML(st);}
  refreshHero();const n=Math.min(dayCount(),3);$('#todayTxt').textContent=`Today ${n} of 3`;$('#todayBar').style.width=(n/3*100)+'%';
  const nx=upNext();$('#lnkContinue').dataset.go=nx?`#/item/${nx.id}`:'#/';updateTabs();icons();}
-function setNav(){[$('#lnkHome'),$('#pbHome')].forEach(a=>view==='home'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const p=$('#lnkPractice');view==='practice'?p.setAttribute('aria-current','page'):p.removeAttribute('aria-current');}
+let rmLock=0;
+function setNav(){const h=$('.sechead');const rm=view==='home'&&!!h&&(Date.now()<rmLock||(scrollY>40&&(h.getBoundingClientRect().top<220||(location.hash==='#/roadmap'&&innerHeight+scrollY>=document.documentElement.scrollHeight-4))));
+ const set=(q,on)=>{const e=$(q);on?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');};
+ set('#lnkHome',view==='home'&&!rm);set('#pbHome',view==='home'&&!rm);set('#lnkRoadmap',rm);set('#pbRoadmap',rm);set('#lnkPractice',view==='practice');}
+addEventListener('scroll',setNav,{passive:true});
 
 /* ---------- topic page ---------- */
 function tableHTML(t){return t?`<div class="dtable"><table><caption>${esc(t.cap)}</caption><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';}
@@ -1564,7 +1605,7 @@ function secBody(it,s){switch(s.id){
  case'check':return `<div class="qcs">${it.checks.map((c,i)=>`<div class="qc" id="qc${i}"><p class="qc-q"><span class="qn">Q${i+1}</span>${esc(c.q)}</p><button type="button" class="btn ghost sm" data-qc aria-expanded="false">${ic('eye','◎')}<span class="lbl">Show answer</span></button><div class="qc-a" inert><div><p>${ic('check','✓')}<span>${esc(c.a)}</span></p></div></div></div>`).join('')}</div>
   ${QUIZ.some(q=>q.item===it.id)?`<button type="button" class="btn ghost" data-go="#/practice?m=${it.id}">${ic('target','◎')}<span>Practise this topic</span></button>`:''}`;}}
 function itemHTML(it){const c=cat(it.cat),idx=ITEMS.indexOf(it),nx=ITEMS[idx+1],secs=secsFor(it);
- return `<nav class="crumbs" aria-label="Breadcrumb"><button type="button" data-go="#/track/${c.id}">${ic('arrow-left','←')}Roadmap</button><span aria-hidden="true">/</span><button type="button" class="crumb-cat" data-go="#/track/${c.id}" style="${cv(c.id)}">${c.name}</button><span aria-hidden="true">/</span><span aria-current="page">Topic ${it.code}</span></nav>
+ return `<nav class="crumbs" aria-label="Breadcrumb"><button type="button" data-go="#/roadmap">${ic('arrow-left','←')}Roadmap</button><span aria-hidden="true">/</span><button type="button" class="crumb-cat" data-go="#/track/${c.id}" style="${cv(c.id)}">${c.name}</button><span aria-hidden="true">/</span><span aria-current="page">Topic ${it.code}</span></nav>
  <div class="item-layout" style="${cv(c.id)}"><article class="item-main" id="article" aria-labelledby="ihT">
  <header class="card ihead" id="ihead"><span class="tile xl solid">${ic(it.icon,it.fb)}</span><div><div class="ih-code">Topic ${it.code} · ${c.name}</div><h1 class="ih-title" id="ihT">${esc(it.title)}</h1><p class="ih-sub">${esc(it.sub)}</p><p class="ih-sum">${esc(it.summary)}</p>
  <div class="ih-meta"><span class="stat-badge" data-status data-st="${status(it)}">${statusHTML(status(it))}</span><span>${ic('clock','◷')}${it.mins} min</span><span>${ic('layers','≡')}${secs.length} sections</span></div>
@@ -1653,9 +1694,10 @@ function renderSearch(){const q=sq.value;sOpts=[];sIdx=-1;let h='';
   h+=`<div class="sp-group">Parts</div>`;CATS.forEach(c=>{const o={title:c.name,detail:c.p,icon:c.icon,fb:c.fb,cat:c.id,tab:c.id};sOpts.push(o);h+=optHTML(o,'',sOpts.length-1);});}
  else{const toks=q.toLowerCase().split(/\s+/).filter(Boolean);const hits=SEARCH.filter(r=>toks.every(t=>r.hay.includes(t))).sort((a,b)=>(a.ord-b.ord)||((a.title.toLowerCase().includes(toks[0])?0:1)-(b.title.toLowerCase().includes(toks[0])?0:1)));
   if(!hits.length)h=`<div class="sp-empty"><strong>No matches for “${esc(q)}”</strong>Try a table name such as ab_tran, a status such as Validated, or a shorter word.</div>`;
-  ['Topics','Sections','Library'].forEach(k=>{const g=hits.filter(r=>r.kind===k).slice(0,k==='Sections'?6:5);if(!g.length)return;h+=`<div class="sp-group">${k}</div>`;g.forEach(o=>{sOpts.push(o);h+=optHTML(o,q,sOpts.length-1);});});}
- sres.innerHTML=h;icons(sres);if(q.trim()&&sOpts.length)setSIdx(0);}
-function setSIdx(i){const o=$$('.sopt',sres);if(!o.length)return;sIdx=(i+o.length)%o.length;o.forEach((x,j)=>{x.classList.toggle('active',j===sIdx);x.setAttribute('aria-selected',j===sIdx);});sq.setAttribute('aria-activedescendant',o[sIdx].id);o[sIdx].scrollIntoView({block:'nearest'});}
+  const top=hits.find(r=>r.title.toLowerCase().includes(toks[0]))||hits[0];if(top){h+=`<div class="sp-group">Top Hit</div>`;sOpts.push(top);h+=optHTML(top,q,0);}
+  ['Topics','Sections','Library'].forEach(k=>{const g=hits.filter(r=>r.kind===k&&r!==top).slice(0,k==='Sections'?6:5);if(!g.length)return;h+=`<div class="sp-group">${k}</div>`;g.forEach(o=>{sOpts.push(o);h+=optHTML(o,q,sOpts.length-1);});});}
+ sres.innerHTML=h;icons(sres);sOpts.length?setSIdx(0):prev();}
+function setSIdx(i){prev(sOpts[sOpts.length?(i+sOpts.length)%sOpts.length:0]);const o=$$('.sopt',sres);if(!o.length)return;sIdx=(i+o.length)%o.length;o.forEach((x,j)=>{x.classList.toggle('active',j===sIdx);x.setAttribute('aria-selected',j===sIdx);});sq.setAttribute('aria-activedescendant',o[sIdx].id);o[sIdx].scrollIntoView({block:'nearest'});}
 function pickOpt(i){const o=sOpts[i];if(!o)return;closePanel(true);if(o.href)go(o.href);else if(o.term)openLibrary(o.term);else if(o.tab)goTab(o.tab);}
 function openSearch(t){if(typeof t==='string')sq.value=t;renderSearch();openPanel($('#searchPanel'),sq);sq.select();}
 sq.addEventListener('input',renderSearch);
@@ -1733,6 +1775,27 @@ function glass(el,x,y){const r=el.getBoundingClientRect();if(!r.width)return;con
 document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el=e.target.closest(PRESS);if(el&&!el.disabled)glass(el,e.clientX,e.clientY);},{passive:true});
 document.addEventListener('keydown',e=>{if(e.repeat)return;const el=document.activeElement;if(el&&el.matches&&el.matches(PRESS)&&(e.key==='Enter'||e.key===' '))glass(el);});
 
+function prev(o){const p=$('#sprev');p.style.cssText=o?cv(o.cat):'';p.innerHTML=o?`<span class="tile xl solid">${ic(o.icon,o.fb)}</span><strong>${esc(o.title)}</strong><p>${esc(String(o.detail||'').slice(0,260))}</p>`:'';icons(p);}
+function clip(){$$('.cats:not(.single) .rows').forEach(r=>r.classList.toggle('clip',r.scrollHeight>r.clientHeight+2));}
+addEventListener('resize',clip);document.fonts&&document.fonts.ready.then(clip);
+const cp=$('#catPanel');
+function openPop(id,row){const c=cat(id);cp.style.cssText=cv(id);
+ cp.innerHTML=`<div class="cp-head"><span class="tile lg solid">${ic(c.icon,c.fb)}</span><h2>${c.name}</h2><button type="button" class="iconbtn" data-x aria-label="Close">${ic('x','×')}</button></div><div class="cp-body"><ol class="rows">${ITEMS.filter(i=>i.cat===id).map(rowHTML).join('').replace(/more-/g,'pm-')}</ol></div>`;
+ icons(cp);openPanel(cp,$('[data-x]',cp));$('.cp-body',cp).scrollTop=0;
+ if(row){const b=$(`.row[data-id="${row}"] [data-expand]`,cp);if(b){b.click();setTimeout(()=>b.scrollIntoView({block:'nearest'}),320);}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-x],#setX'))return closePanel();const x=e.target.closest('.cats:not(.single) [data-expand],[data-pop]');if(!x)return;e.stopPropagation();const r=x.closest('.row');openPop(x.closest('[data-cat]').dataset.cat,r&&r.dataset.id);},true);
+const blurR=$('#blurR');
+function setBlur(v){document.documentElement.style.setProperty('--blur',v+'px');blurR.value=v;$('#blurO').textContent=v+' px';try{localStorage.setItem('endurTrack.blur',v);}catch(e){}}
+let bv=24;try{bv=+(localStorage.getItem('endurTrack.blur')??24);}catch(e){}
+setBlur(bv);blurR.addEventListener('input',()=>setBlur(+blurR.value));
+const openSet=()=>openPanel($('#setPanel'),blurR);$('#btnSet').addEventListener('click',openSet);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key===','){e.preventDefault();openSet();}else if(e.key==='Escape'&&openP&&openP.matches('.cpanel,.setpanel'))closePanel();});
+function fav(){const d=document.documentElement.dataset.theme==='dark';let l=$('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l);}
+ l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${d?'#E2B66C':'#0F2E3A'}"/><path transform="translate(4 4)" fill="${d?'#0F2E3A':'#F1D29C'}" d="M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.400-.500-2-1-3-1.100-2.100-.200-4 2-6 .500 2.500 2 4.900 4 6.500s3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.200.400-2.300 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></svg>`);}
+fav();$('#btnTheme').addEventListener('click',fav);
+/* keep mobile search above the keyboard */
+const vv=window.visualViewport;
+if(vv){const kb=()=>{const r=document.documentElement.style;r.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');r.setProperty('--vvh',vv.height+'px');};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);kb();}
 route(curPath);icons();
 })();
 </script>
