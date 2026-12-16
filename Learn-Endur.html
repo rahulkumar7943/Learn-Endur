@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light" id="metaScheme">
+<title>Endur Track · OpenLink Endur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* Palette. Domain: Endur ETRM. Mood: calm, precise, premium. Setting: desk screens and phones.
+   Content colours: petrol (oil & gas) frame, energy amber highlight; red/green kept for status only. */
+:root{
+  color-scheme:only light;
+  --frame:#0F2E3A;--frame-2:#174254;--frame-3:#21596D;
+  --hl:#E2B66C;--hl-soft:rgba(226,182,108,.32);
+  --bg:#EEF3F4;--text:#0E1E25;--text-2:#33474F;--muted:#4F636B;
+  --line:rgba(15,46,58,.11);--line-2:rgba(15,46,58,.18);
+  --surface:rgba(255,255,255,.72);--surface-solid:#FFFFFF;--panel:#FDFEFE;--sub:rgba(255,255,255,.88);
+  --hi:rgba(255,255,255,.75);
+  --shadow:0 1px 1px rgba(15,46,58,.04),0 14px 40px -14px rgba(15,46,58,.20);
+  --shadow-deep:0 32px 64px -16px rgba(9,28,36,.38);
+  --focus:#14607D;
+  --g1:#9CC3D2;--g2:#F1D29C;--g3:#BFD0FF;--glow-o:.45;
+  --c-found:#0A7470;--c-trade:#2F5BD3;--c-ops:#A94C0B;--c-risk:#6B47C8;--c-data:#2F7A3A;--c-tech:#A82E6E;--c-all:#8A6420;
+  --cs-found:#0A7470;--cs-trade:#2F5BD3;--cs-ops:#A94C0B;--cs-risk:#6B47C8;--cs-data:#2F7A3A;--cs-tech:#A82E6E;--cs-all:#8A6420;
+  --cb-found:#4FD1C5;--cb-trade:#8EA8FF;--cb-ops:#F6A35E;--cb-risk:#B69DFF;--cb-data:#82DA92;--cb-tech:#F58DBC;--cb-all:#E2B66C;
+  --s1:#3E56C4;--s2:#95580A;--s3:#1D6F8F;--s4:#5E6B14;--s5:#B23A48;--s6:#6B47C8;
+  --ok:#2C7A47;--warn:#9A6200;--err:#B3363F;
+  --serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  --ease-out:cubic-bezier(.32,.72,0,1);--ease-io:cubic-bezier(.77,0,.175,1);--spring:cubic-bezier(.34,1.4,.64,1);
+  --top-h:60px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --frame:#0A2029;--frame-2:#103140;--frame-3:#184657;
+  --hl:#E8C27E;--hl-soft:rgba(232,194,126,.28);
+  --bg:#0A161B;--text:#E4EEF1;--text-2:#B8C9CF;--muted:#94A9B1;
+  --line:rgba(190,220,230,.12);--line-2:rgba(190,220,230,.2);
+  --surface:rgba(20,36,44,.72);--surface-solid:#13242C;--panel:#12222A;--sub:rgba(16,30,37,.9);
+  --hi:rgba(255,255,255,.06);
+  --shadow:0 1px 1px rgba(0,0,0,.2),0 14px 40px -14px rgba(0,0,0,.6);--shadow-deep:0 32px 64px -16px rgba(0,0,0,.7);
+  --focus:#E8C27E;--g1:#1F6C86;--g2:#8A6A2E;--g3:#3E4FA0;--glow-o:.22;
+  --c-found:#52CFC4;--c-trade:#91AAFF;--c-ops:#F2A263;--c-risk:#B9A2FF;--c-data:#86D894;--c-tech:#F28FBC;--c-all:#E8C27E;
+  --s1:#9AABFF;--s2:#E8B866;--s3:#6CC3E2;--s4:#C3D36A;--s5:#F08A95;--s6:#B9A2FF;
+  --ok:#6FD08F;--warn:#F0BE62;--err:#FF8A92;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:140px}
+body{margin:0;font:400 .9375rem/1.5 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}a{color:inherit}button{font:inherit;color:inherit}
+kbd{font:600 .75rem/1 var(--sans);padding:3px 6px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-solid);color:var(--text-2)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.on-frame :focus-visible{outline-color:var(--hl)}
+#main:focus,.sec-h:focus,.topic h3:focus{outline:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;z-index:70;background:var(--frame);color:#fff;padding:10px 14px;border-radius:10px}.skip:focus{top:12px}
+svg.lucide{width:16px;height:16px;flex:none}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-style:normal;font-size:.75rem;flex:none}
+.tile{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;flex:none;color:var(--c,var(--c-all));background:color-mix(in srgb,var(--c,var(--c-all)) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--c-all)) 24%,transparent)}
+.tile.sm{width:24px;height:24px;border-radius:8px}.tile.sm svg{width:14px;height:14px}
+.tile.lg{width:44px;height:44px;border-radius:14px}.tile.lg svg{width:24px;height:24px}
+.tile.xl{width:56px;height:56px;border-radius:16px}.tile.xl svg{width:28px;height:28px}
+.tile.solid{color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--cs,var(--frame-3)) 78%,#fff),var(--cs,var(--frame-3)));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--cs,var(--frame-3)) 70%,transparent)}
+.glows{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--glow-o);background:radial-gradient(42vw 42vw at 0% 45%,var(--g1),transparent 70%),radial-gradient(38vw 38vw at 100% 0%,var(--g2),transparent 70%),radial-gradient(40vw 40vw at 100% 100%,var(--g3),transparent 70%)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:.9375rem;text-decoration:none;position:relative;white-space:nowrap}
+.btn:active{scale:.97}
+.btn.primary{background:var(--frame);color:#fff}.btn.primary:hover{background:var(--frame-2)}
+html[data-theme="dark"] .btn.primary{background:var(--hl);color:#1A1406}
+.btn.ghost{background:var(--surface-solid);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.sm{min-height:36px;font-size:.875rem;padding:0 12px;border-radius:10px}
+.btn.big{min-height:52px;width:100%;font-size:1rem;border-radius:14px}
+.btn.is-on.primary{background:var(--ok);color:#fff}
+.btn.is-on.ghost{color:var(--ok);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 45%,transparent)}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:pulse 700ms var(--ease-out)}
+@keyframes pulse{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}to{box-shadow:0 0 0 14px transparent}}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:inline-grid;place-items:center;cursor:pointer;color:inherit;position:relative;flex:none}
+.iconbtn:hover{background:rgba(255,255,255,.1)}.iconbtn svg{width:20px;height:20px}
+/* light glass press */
+.glass{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+ background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.22),rgba(255,255,255,.08) 60%,transparent);
+ -webkit-backdrop-filter:blur(1px) saturate(1.2) brightness(1.02);backdrop-filter:blur(1px) saturate(1.2) brightness(1.02);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);clip-path:circle(0px at var(--gx) var(--gy));
+ animation:glassGrow 450ms var(--ease-out) forwards,glassFade 450ms ease-in forwards}
+.panel .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+@keyframes glassGrow{to{clip-path:circle(var(--gr) at var(--gx) var(--gy))}}
+@keyframes glassFade{0%,30%{opacity:1}100%{opacity:0}}
+.dip{animation:dip 300ms var(--spring)}@keyframes dip{35%{scale:.985}}
+/* top bar */
+.top{position:sticky;top:0;z-index:11;height:var(--top-h);color:#fff;background:color-mix(in srgb,var(--frame) 92%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.top-in{height:100%;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;cursor:pointer;font-weight:650;font-size:1rem;min-height:44px;border-radius:12px;padding:0 6px 0 0;position:relative}
+.logo .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#F1D29C,var(--hl));color:#3A2A08}
+.logo b{font-weight:650;color:var(--hl)}
+.toplinks{display:flex;gap:2px;margin-left:12px}
+.toplinks button{border:0;background:transparent;color:rgba(255,255,255,.86);font-weight:550;font-size:.9375rem;padding:0 12px;min-height:44px;border-radius:10px;cursor:pointer;position:relative}
+.toplinks button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.toplinks [aria-current="page"]{color:#fff;font-weight:700;background:rgba(255,255,255,.14)}
+.searchfield{margin-left:auto;display:flex;align-items:center;gap:10px;width:280px;min-height:40px;padding:0 8px 0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);cursor:text;font-size:.875rem;position:relative}
+.searchfield span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchfield kbd{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.today{display:flex;flex-direction:column;gap:4px;min-width:92px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.86)}
+.today .bar{height:4px;margin:0;background:rgba(255,255,255,.18)}.today .bar span{background:var(--hl)}
+/* tabs: no underline, no dots */
+.tabs{position:sticky;top:var(--top-h);z-index:10;color:#fff;background:color-mix(in srgb,var(--frame) 92%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-top:1px solid rgba(255,255,255,.07)}
+body.v-item .tabs{position:relative;top:0}
+.tablist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.tablist::-webkit-scrollbar{display:none}
+.tab{min-width:84px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 10px 8px;border:0;background:transparent;color:rgba(255,255,255,.8);font-size:.8125rem;font-weight:600;cursor:pointer;border-radius:12px;position:relative}
+.tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tab .tile{--c:var(--cb)}
+.tab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.1)}
+.tab[aria-selected="true"] .tl{font-weight:700}
+.tab[aria-selected="true"] .tile{color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--cs) 70%,#fff),var(--cs));box-shadow:0 6px 16px -6px color-mix(in srgb,var(--cb) 70%,transparent)}
+/* hero (no graph) */
+#main{display:block;padding-top:24px;padding-bottom:48px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;padding:32px;border-radius:24px;color:#fff;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--frame) 0%,var(--frame-2) 55%,var(--frame-3) 100%);box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 88% 0%,color-mix(in srgb,var(--hc,var(--hl)) 30%,transparent),transparent 70%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:rgba(255,255,255,.92);font-size:.8125rem;font-weight:600;cursor:pointer;position:relative}
+.chip::before{content:"";position:absolute;inset:-6px -2px}
+.chip:hover{background:rgba(255,255,255,.14)}.chip svg{width:14px;height:14px;color:var(--cb)}
+.chip[aria-pressed="true"]{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.38)}
+.hero-h{font:450 2.875rem/1.05 var(--serif);letter-spacing:-.025em;max-width:18ch}.hero-h em{font-style:italic;color:var(--hl)}
+.hero-p{margin-top:16px;max-width:56ch;color:rgba(255,255,255,.86);font-size:1rem}
+.stats{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.stat{min-width:120px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.sv{display:block;font:650 1.5rem/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.8)}
+.startcard{display:flex;flex-direction:column;background:#fff;color:#0E1E25;border-radius:20px;padding:24px;box-shadow:0 24px 48px -20px rgba(0,0,0,.45)}
+html[data-theme="dark"] .startcard{background:var(--surface-solid);color:var(--text)}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F636B}
+html[data-theme="dark"] .eyebrow{color:var(--muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hl)}.eyebrow.plain::before{display:none}
+.ring{position:relative;width:76px;height:76px;flex:none}.ring svg{width:100%;height:100%;rotate:-90deg}
+.ring circle{fill:none;stroke-width:7}.ring .rb{stroke:rgba(15,46,58,.1)}
+.ring .rf{stroke:var(--frame-3);stroke-linecap:round;transition:stroke-dashoffset 700ms var(--ease-out)}
+html[data-theme="dark"] .ring .rf{stroke:var(--hl)}html[data-theme="dark"] .ring .rb{stroke:rgba(255,255,255,.1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.sc-code{margin-top:16px;font:500 1.25rem/1.2 var(--serif);color:var(--c)}
+.sc-title{font-weight:650;font-size:1.125rem;line-height:1.35;margin-top:4px}
+.sc-meta{font-size:.8125rem;color:#4F636B;margin:6px 0 16px}html[data-theme="dark"] .sc-meta{color:var(--muted)}
+.sc-then ol{list-style:none;margin:8px 0 16px;padding:0}
+.sc-then button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 8px;border:0;background:transparent;border-radius:12px;cursor:pointer;font-size:.875rem;text-align:left;position:relative}
+.sc-then button:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.sc-then .c{font-weight:700;font-size:.75rem;color:var(--c);min-width:20px}.sc-then .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.startcard .btn{margin-top:auto}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:32px 0 16px;flex-wrap:wrap}
+.sechead h2{font:500 1.5rem/1.3 var(--serif);padding-left:12px;border-left:3px solid var(--hl)}.sechead p{color:var(--muted);font-size:.875rem}
+/* cards & rows */
+.card{position:relative;background:var(--surface);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.cats.single{grid-template-columns:minmax(0,1fr)}.cats.single .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.cat{padding:20px}.cat-h{display:flex;align-items:center;gap:12px}.cat-hx{flex:1;min-width:0}
+.cat-hx h3{font-size:1rem;font-weight:650;line-height:1.3}.cat-count{font-size:.8125rem;color:var(--muted)}
+.cat-open{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--c);display:grid;place-items:center;cursor:pointer;position:relative}
+.cat-open:hover{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.bar{height:6px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--frame)) 14%,transparent);overflow:hidden;margin:16px 0 12px}
+.bar>span{display:block;height:100%;border-radius:inherit;background:var(--c,var(--frame));width:0;transition:width 700ms var(--ease-out)}
+.rows{list-style:none;margin:0;padding:0}
+.row{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px}
+.row::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--line-2)}
+.row:first-child::before{top:26px}.row:last-child::before{bottom:calc(100% - 26px)}
+.dot{position:relative;z-index:1;width:12px;height:12px;margin:20px 0 0 6px;border-radius:50%;background:var(--surface-solid);border:2px solid color-mix(in srgb,var(--c) 70%,var(--line-2))}
+.st-done .dot{background:var(--c);border-color:var(--c)}
+.st-current .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c)}
+.row-box{min-width:0;border-radius:14px}.st-current .row-box{background:color-mix(in srgb,var(--c) 7%,transparent)}
+.row-line{display:flex;align-items:stretch}
+.row-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 10px;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:14px;position:relative;transition:translate 250ms var(--ease-out),background 250ms}
+.row-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-code{font-size:.75rem;font-weight:700;color:var(--c);display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.row-code .stat-badge{margin-left:auto}
+.row-title{font-weight:600;line-height:1.35}.row-meta{font-size:.8125rem;color:var(--muted)}
+.stat-badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:650;color:var(--muted);white-space:nowrap}
+.stat-badge svg{width:14px;height:14px}.stat-badge[data-st="done"]{color:var(--ok)}.stat-badge[data-st="current"],.stat-badge[data-st="next"]{color:var(--c)}
+.row-x{width:44px;flex:none;border:0;background:transparent;border-radius:12px;cursor:pointer;color:var(--muted);display:grid;place-items:center;position:relative}
+.row-x svg{transition:rotate 300ms var(--ease-out)}.row.open .row-x svg{rotate:180deg}
+.row-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms var(--ease-out)}
+.row-more>div{overflow:hidden;padding:0 10px}.row.open .row-more{grid-template-rows:1fr}.row.open .row-more>div{padding-bottom:12px}
+.row-more p{font-size:.875rem;color:var(--text-2);margin:2px 0 12px}.row-acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (hover:hover) and (pointer:fine){.row-main:hover{translate:4px 0;background:color-mix(in srgb,var(--c) 9%,transparent)}.lift:hover{translate:0 -2px}}
+/* topic page */
+.crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.875rem;color:var(--muted);margin-bottom:16px}
+.crumbs button{border:0;background:transparent;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;font-weight:600;position:relative;color:var(--text-2)}
+.crumbs button:hover{background:var(--surface)}.crumbs .crumb-cat{color:var(--c)}.crumbs [aria-current]{font-weight:650;color:var(--text)}
+.item-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:start}
+.item-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.ihead{padding:24px;display:flex;gap:20px;overflow:hidden}.ihead::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.ih-code{font:500 1.25rem/1.2 var(--serif);color:var(--c)}.ih-title{font:500 2.5rem/1.08 var(--serif);margin-top:4px}
+.ih-sub{margin-top:8px;font-weight:600;color:var(--muted);font-size:.875rem}
+.ih-sum{margin-top:12px;color:var(--text-2);max-width:62ch}
+.ih-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:.8125rem;color:var(--muted);align-items:center}.ih-meta>span{display:inline-flex;align-items:center;gap:6px}
+.ih-acts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.sec{padding:24px}.sec .tile{--c:var(--a)}
+.sec-h{display:flex;align-items:center;gap:10px;font:650 1.25rem/1.3 var(--sans);margin-bottom:16px}.sec-n{font:600 .8125rem var(--sans);color:var(--muted)}
+.read p{font:400 1.125rem/1.7 var(--serif);max-width:68ch}.read p+p{margin-top:16px}
+.note{display:flex;gap:10px;margin-top:16px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--hl) 16%,var(--surface-solid));border:1px solid color-mix(in srgb,var(--hl) 45%,transparent);font-size:.9375rem}
+.note svg{color:#8A6420;margin-top:3px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.ideas>div{padding:16px;border-radius:16px;background:var(--surface-solid);border:1px solid var(--line)}
+.ideas dt{font-weight:650;margin-bottom:4px}.ideas dd{margin:0;color:var(--text-2)}
+.dtable{margin-top:16px;overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface-solid)}
+.dtable table{width:100%;border-collapse:collapse;font-size:.875rem}
+.dtable caption{text-align:left;padding:12px 16px 4px;font-weight:650}
+.dtable th,.dtable td{padding:10px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.dtable thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}.dtable tbody th{font-weight:650}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 16px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.8125rem;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.steps li::after{content:"";position:absolute;left:14px;top:38px;bottom:0;width:2px;background:var(--line-2)}.steps li:last-child::after{display:none}
+.sys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sys li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;padding:12px 16px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--line)}
+.sys code{font:600 .8125rem/1.5 var(--mono);color:var(--a);word-break:break-word}.sys span{color:var(--text-2)}
+.codebox{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0E1E25}
+.codebox-h{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 16px;color:#C9D8DD;font-size:.75rem;font-weight:600;background:#13282F}
+.codebox-h .btn{color:#fff;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.codebox pre{margin:0;padding:16px;overflow-x:auto;font:500 .8125rem/1.6 var(--mono);color:#E4EEF1}
+.example{padding:16px 20px;border-radius:16px;background:var(--surface-solid);border:1px solid var(--line);border-left:4px solid var(--a)}
+.example h3{font:650 1.0625rem var(--sans);margin-bottom:8px}.example p{font:400 1.0625rem/1.7 var(--serif)}.example p+p{margin-top:12px}
+.qcs{display:flex;flex-direction:column;gap:16px;margin-bottom:20px}
+.qc{padding:16px;border-radius:16px;background:var(--surface-solid);border:1px solid var(--line)}
+.qc-q{font:500 1.125rem/1.4 var(--serif);margin-bottom:12px}
+.qn{display:inline-grid;place-items:center;min-width:28px;height:24px;margin-right:10px;padding:0 6px;border-radius:8px;font:700 .75rem var(--sans);color:var(--c,var(--a));background:color-mix(in srgb,var(--c,var(--a)) 14%,transparent);vertical-align:middle}
+.qc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms var(--ease-out)}.qc-a>div{overflow:hidden}.qc.open .qc-a{grid-template-rows:1fr}
+.qc-a p{margin-top:12px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--ok) 9%,var(--surface-solid));border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);display:flex;gap:10px}
+.qc-a svg{color:var(--ok);margin-top:4px}
+.nextcard{display:flex;align-items:center;gap:16px;padding:20px 24px;border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.nextcard .nx{flex:1;min-width:0;display:flex;flex-direction:column}.nextcard .nx-t{font-weight:650;font-size:1.0625rem}
+.nextcard .arrow{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--frame);color:#fff;flex:none}
+html[data-theme="dark"] .nextcard .arrow{background:var(--hl);color:#1A1406}
+.toc{position:sticky;top:calc(var(--top-h) + 72px)}
+.toc-h{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding-left:12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line-2)}
+.toc button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 12px;margin-left:-2px;border:0;border-left:2px solid transparent;background:transparent;text-align:left;cursor:pointer;color:var(--muted);font-weight:550;font-size:.875rem;position:relative}
+.toc button:hover{color:var(--text)}.toc button.active{color:var(--text);border-left-color:var(--c)}.toc .n{font-size:.75rem}
+/* sub bar */
+.subbar{position:fixed;top:var(--top-h);left:0;right:0;z-index:10;background:var(--sub);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-bottom:1px solid var(--line);translate:0 -100%;opacity:0;visibility:hidden;transition:translate 240ms var(--ease-out),opacity 240ms,visibility 0s linear 240ms}
+.subbar.show{translate:0 0;opacity:1;visibility:visible;transition:translate 300ms var(--ease-out),opacity 300ms,visibility 0s}
+.sb-in{display:flex;align-items:center;gap:12px;height:56px}
+.sb-code{font:500 1rem var(--serif);color:var(--c)}.sb-title{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:300px}
+.sb-links{display:flex;gap:2px;margin-left:auto}
+.sb-links button{border:0;background:transparent;white-space:nowrap;font-size:.8125rem;font-weight:600;color:var(--muted);padding:0 10px;min-height:44px;border-radius:10px;cursor:pointer;position:relative}
+.sb-links button.active{color:var(--text);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.readbar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--hl);z-index:60;transform-origin:0 50%;scale:0 1;pointer-events:none}
+/* footer & phone bar */
+.foot{padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.8125rem}
+.keys{display:flex;flex-wrap:wrap;gap:16px}.keys span{display:inline-flex;gap:6px;align-items:center}
+.foot-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--text-2)}
+.foot-note{flex-basis:100%;font-size:.75rem}
+.phonebar{display:none}
+/* overlays: no live blur, so they stay fast */
+.scrim{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--frame) 48%,transparent);opacity:0;visibility:hidden;transition:opacity 150ms,visibility 0s linear 150ms}
+.scrim.open{opacity:1;visibility:visible;transition:opacity 200ms,visibility 0s}
+.panel{position:fixed;z-index:40;background:var(--panel);box-shadow:var(--shadow-deep);border:1px solid var(--line);opacity:0;visibility:hidden;display:flex;flex-direction:column}
+.spanel{top:12vh;left:50%;width:min(640px,calc(100% - 32px));max-height:72vh;border-radius:20px;translate:-50% 0;scale:.97;transition:opacity 150ms,scale 150ms,visibility 0s linear 150ms}
+.spanel.open{opacity:1;visibility:visible;scale:1;transition:opacity 200ms var(--ease-out),scale 200ms var(--ease-out),visibility 0s}
+.sp-top{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.sp-top>svg{width:20px;height:20px;color:var(--muted)}
+.field{flex:1;min-width:0;border:0;background:transparent;font:400 1rem var(--sans);color:var(--text);min-height:48px;outline:none}
+.field::placeholder{color:var(--muted)}
+.sp-body{overflow-y:auto;padding:8px 8px 12px;overscroll-behavior:contain}
+.sp-group{padding:8px 8px 4px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 8px}
+.kchip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-solid);cursor:pointer;font-size:.8125rem;font-weight:600;color:var(--text-2);position:relative}
+.kchip:hover{border-color:var(--focus);color:var(--text)}
+.sopt{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;min-height:52px;position:relative;color:var(--text)}
+.sopt:hover,.sopt.active{background:color-mix(in srgb,var(--c,var(--frame)) 9%,transparent)}
+.sopt.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--frame)) 35%,transparent)}
+.so-tx{flex:1;min-width:0;display:flex;flex-direction:column}.so-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-d{font-size:.8125rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+mark{background:color-mix(in srgb,var(--hl) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sp-keys{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted);flex-wrap:wrap}
+.sp-empty{padding:24px 16px;text-align:center;color:var(--text-2)}.sp-empty strong{display:block;color:var(--text);margin-bottom:4px}
+.drawer{top:0;bottom:0;left:0;width:min(380px,92vw);border-radius:0 20px 20px 0;translate:-48px 0;transition:opacity 240ms,translate 240ms var(--ease-out),visibility 0s linear 240ms}
+.drawer.right{left:auto;right:0;width:min(440px,100vw);border-radius:20px 0 0 20px;translate:48px 0}
+.drawer.open{opacity:1;visibility:visible;translate:0 0;transition:opacity 300ms var(--ease-out),translate 300ms var(--ease-out),visibility 0s}
+.dr-head{background:var(--frame);color:#fff;padding:12px 12px 16px 20px;border-radius:0 20px 0 0}.drawer.right .dr-head{border-radius:20px 0 0 0}
+.dr-row{display:flex;align-items:center;justify-content:space-between}.dr-head h2{font:500 1.5rem var(--serif)}.dr-head p{font-size:.8125rem;color:rgba(255,255,255,.84);margin-top:2px}
+.dr-head .bar{background:rgba(255,255,255,.16);margin:10px 8px 0 0;--c:var(--hl)}
+.dr-filter{display:flex;align-items:center;gap:8px;margin:12px;padding:0 12px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--line-2)}
+.dr-filter:focus-within{outline:3px solid var(--focus);outline-offset:2px}.dr-filter svg{color:var(--muted)}
+.dr-body{overflow-y:auto;padding:0 12px 24px;overscroll-behavior:contain;flex:1}
+.ixg summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:12px;cursor:pointer;font-weight:650;position:relative}
+.ixg summary::-webkit-details-marker{display:none}.ixg summary:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.ixg summary .cnt{margin-left:auto;font-size:.75rem;color:var(--muted)}.ixg summary .chev{transition:rotate 300ms;color:var(--muted)}.ixg[open] summary .chev{rotate:90deg}
+.ixl{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px 4px 16px;border:0;background:transparent;border-radius:12px;text-align:left;cursor:pointer;font-size:.9375rem;position:relative}
+.ixl:hover,.ixl:focus-visible{background:color-mix(in srgb,var(--c,var(--frame)) 9%,transparent)}
+.ixl .code{font-size:.75rem;font-weight:700;color:var(--c,var(--muted));min-width:22px}.ixl .t{flex:1;min-width:0}.ixl .ok{color:var(--ok)}
+.ixl[aria-current]{background:color-mix(in srgb,var(--c) 10%,transparent);font-weight:650}
+.lib-term{border-radius:14px;margin-bottom:4px;contain:layout paint}.lib-term[hidden]{display:none}
+.lib-term>button{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 10px;border:0;background:transparent;border-radius:14px;cursor:pointer;text-align:left;font-weight:650;position:relative}
+.lib-term>button:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.lib-term>button .chev{margin-left:auto;color:var(--muted);transition:rotate 300ms}.lib-term.open{background:var(--surface-solid);box-shadow:inset 0 0 0 1px var(--line)}
+.lib-term.open>button .chev{rotate:180deg}
+.lib-def{padding:0 12px 14px 50px;color:var(--text-2);font-size:.9375rem}.lib-def[hidden]{display:none}
+.lib-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:transparent;padding:0;color:var(--c);font:600 .9375rem var(--sans);cursor:pointer;position:relative}
+.toasts{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(480px,calc(100% - 28px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:8px;width:100%;padding:6px 6px 6px 16px;border-radius:14px;color:#fff;background:color-mix(in srgb,#0E1E25 88%,transparent);box-shadow:var(--shadow-deep);animation:toastIn 200ms var(--ease-out)}
+.toast>span{flex:1;font-size:.875rem;font-weight:550}.toast button{border:0;background:transparent;color:inherit;min-height:44px;padding:0 12px;border-radius:10px;font-weight:700;cursor:pointer;position:relative}
+.toast .toast-btn{color:var(--hl)}@keyframes toastIn{from{opacity:0;translate:0 12px}}
+/* practice */
+.quiz{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-solid);text-align:left;cursor:pointer;position:relative}
+.opt:hover{border-color:var(--c)}.opt .ol{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;font-weight:700;font-size:.75rem;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);flex:none}
+.opt .oi{margin-left:auto}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface-solid))}.opt.right svg{color:var(--ok)}
+.opt.wrong{border-color:var(--err);background:color-mix(in srgb,var(--err) 8%,var(--surface-solid))}.opt.wrong svg{color:var(--err)}
+.qres{margin-top:12px;font-weight:600}.quizq.ok .qres{color:var(--ok)}.quizq.bad .qres{color:var(--err)}
+.qres button{border:0;background:transparent;color:var(--c);font-weight:650;cursor:pointer;text-decoration:underline;min-height:32px}
+select.btn{font:600 .9375rem var(--sans);max-width:100%;border:0}
+.reveal.pending{opacity:0;translate:0 18px}.reveal.pending.in{opacity:1;translate:0 0;transition:opacity 700ms var(--ease-out),translate 700ms var(--ease-out)}
+/* responsive */
+@media (max-width:1060px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.item-layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}.hero{grid-template-columns:minmax(0,1fr) 300px}.sb-links button[data-sec="ideas"],.sb-links button[data-sec="system"]{display:none}}
+@media (max-width:900px){
+ .wrap{padding:0 14px}.toplinks,.searchfield,.today{display:none}.top-in .theme{margin-left:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding:24px}.hero-h{font-size:2.125rem}.ih-title{font-size:1.875rem}.read p{font-size:1.0625rem}
+ .card{background:var(--surface-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .cats.single .rows{grid-template-columns:minmax(0,1fr)}.sb-links,.keys{display:none}.sb-in .btn{margin-left:auto}
+ .phonebar{display:flex;position:fixed;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--frame) 80%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 16px 32px -12px rgba(9,28,36,.5);border:1px solid rgba(255,255,255,.12)}
+ .phonebar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:76px;min-height:52px;border:0;background:transparent;color:rgba(255,255,255,.9);font-size:.75rem;font-weight:600;border-radius:999px;cursor:pointer;position:relative}
+ .phonebar [aria-current="page"]{background:rgba(255,255,255,.16);color:#fff}.phonebar svg{width:20px;height:20px}
+ #main,.foot{padding-bottom:calc(104px + env(safe-area-inset-bottom))}#main{padding-top:16px}
+ .toasts{bottom:calc(88px + env(safe-area-inset-bottom))}
+ .spanel{top:0;left:0;width:100%;height:100%;max-height:none;border-radius:0;translate:0 0}
+ .drawer,.drawer.right{border-radius:0}.dr-head{border-radius:0!important}
+}
+@media (max-width:700px){
+ .cats{grid-template-columns:minmax(0,1fr)}.ideas,.opts{grid-template-columns:minmax(0,1fr)}
+ .sys li{grid-template-columns:minmax(0,1fr);gap:4px}.ihead{flex-direction:column;gap:12px;padding:20px}
+ .sec,.cat{padding:16px}.stat{min-width:0;flex:1;padding:10px}.sv{font-size:1.0625rem}.sb-title{max-width:46vw}
+ .dtable table{min-width:480px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}.glass{clip-path:none;backdrop-filter:none}.reveal.pending{opacity:1;translate:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.card,.subbar{background:var(--surface-solid);backdrop-filter:none}.top,.tabs,.phonebar{background:var(--frame);backdrop-filter:none}.glows{display:none}}
+</style>
+</head>
+<body class="v-home">
+<div class="glows" aria-hidden="true"></div>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top on-frame"><div class="wrap top-in">
+ <button class="iconbtn" id="btnIndex" type="button" aria-label="Open index" aria-keyshortcuts="Control+I"><i data-lucide="list" class="ic">≡</i></button>
+ <button type="button" class="logo" data-go="#/" aria-label="Endur Track, go to Home"><span class="mark"><i data-lucide="flame" class="ic">E</i></span><span>Endur<b>Track</b></span></button>
+ <nav class="toplinks" aria-label="Primary">
+  <button type="button" id="lnkHome" data-go="#/">Home</button>
+  <button type="button" id="lnkRoadmap" data-go="#/roadmap">Roadmap</button>
+  <button type="button" id="btnLibrary">Library</button>
+  <button type="button" id="lnkPractice" data-go="#/practice">Practice</button>
+  <button type="button" id="lnkContinue" data-go="#/">Continue</button>
+ </nav>
+ <button class="searchfield" id="btnSearch" type="button" aria-label="Search topics and terms" aria-keyshortcuts="Control+K"><i data-lucide="search" class="ic">⌕</i><span>Search topics and terms</span><kbd id="kbdK">Ctrl K</kbd></button>
+ <div class="today"><span id="todayTxt">Today 0 of 3</span><div class="bar" role="progressbar" aria-label="Today's goal" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="todayBar"></span></div></div>
+ <button class="iconbtn theme" id="btnTheme" type="button" aria-label="Switch to dark theme"><i data-lucide="moon" class="ic" id="themeIc">◐</i></button>
+</div></header>
+<div class="tabs on-frame"><div class="wrap"><div class="tablist" role="tablist" id="tablist" aria-label="Parts"></div></div></div>
+<div class="subbar" id="subbar" inert><div class="wrap sb-in"><span class="tile sm" id="sbTile"></span><span class="sb-code" id="sbCode"></span><span class="sb-title" id="sbTitle"></span><nav class="sb-links" id="sbLinks" aria-label="Sections"></nav><button class="btn primary sm" id="sbDone" type="button"></button></div></div>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap foot">
+ <div class="keys" aria-label="Keyboard shortcuts"><span><kbd class="modk">Ctrl</kbd><kbd>K</kbd> Search</span><span><kbd>/</kbd> Search</span><span><kbd class="modk">Ctrl</kbd><kbd>I</kbd> Index</span><span><kbd>Alt</kbd><kbd>1–7</kbd> Parts</span><span><kbd>Esc</kbd> Clear · close · back</span></div>
+ <div class="foot-r"><label class="switch"><input type="checkbox" id="singleKeys" checked> Single-key shortcuts</label><button class="btn ghost sm" type="button" id="resetBtn">Reset progress</button></div>
+ <p class="foot-note">Topics follow the OpenLink Endur PDF. Status ids, table names and screens vary by Endur version and firm, so confirm details in your own environment.</p>
+</footer>
+<nav class="phonebar on-frame" aria-label="Quick actions">
+ <button type="button" id="pbHome" data-go="#/"><i data-lucide="house" class="ic">⌂</i>Home</button>
+ <button type="button" id="pbSearch"><i data-lucide="search" class="ic">⌕</i>Search</button>
+ <button type="button" id="pbIndex"><i data-lucide="list" class="ic">≡</i>Index</button>
+</nav>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<section class="panel spanel" id="searchPanel" role="dialog" aria-modal="true" aria-label="Search" inert>
+ <div class="sp-top"><i data-lucide="search" class="ic">⌕</i><label for="sq" class="vh">Search</label>
+  <input id="sq" class="field" type="text" inputmode="search" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="sres" aria-autocomplete="list" placeholder="Search topics, sections, tables and terms" autocomplete="off" spellcheck="false">
+  <button class="iconbtn" type="button" id="sClose" aria-label="Close search"><i data-lucide="x" class="ic">×</i></button></div>
+ <div class="sp-body" id="sres" role="listbox" aria-label="Search results"></div>
+ <div class="sp-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Clear, then close</span></div>
+</section>
+<aside class="panel drawer" id="indexPanel" role="dialog" aria-modal="true" aria-labelledby="idxH" inert>
+ <div class="dr-head on-frame"><div class="dr-row"><h2 id="idxH">Index</h2><button class="iconbtn" type="button" id="idxClose" aria-label="Close index"><i data-lucide="x" class="ic">×</i></button></div><p id="idxCount"></p><div class="bar"><span id="idxBar"></span></div></div>
+ <div class="dr-filter"><i data-lucide="filter" class="ic">⌕</i><label for="idxQ" class="vh">Filter the index</label><input id="idxQ" class="field" type="text" placeholder="Filter the index" autocomplete="off" spellcheck="false"></div>
+ <div class="dr-body" id="idxBody"></div>
+</aside>
+<aside class="panel drawer right" id="libPanel" role="dialog" aria-modal="true" aria-labelledby="libH" inert>
+ <div class="dr-head on-frame"><div class="dr-row"><h2 id="libH">Library</h2><button class="iconbtn" type="button" id="libClose" aria-label="Close library"><i data-lucide="x" class="ic">×</i></button></div><p>Endur terms, tables and keys in plain words.</p></div>
+ <div class="dr-filter"><i data-lucide="filter" class="ic">⌕</i><label for="libQ" class="vh">Filter terms</label><input id="libQ" class="field" type="text" placeholder="Filter terms" autocomplete="off" spellcheck="false"></div>
+ <div class="dr-body" id="libBody"></div>
+</aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+/* ---------- parts, exactly as in the PDF ---------- */
+const CATS = [
+ {id:'found',name:'Business Fundamentals',short:'Business',icon:'globe',fb:'B',
+  h:'The markets behind <em>every Endur deal</em>.',p:'What ETRM systems manage, how crude, gas, LNG, power and carbon are traded, the risks involved and the derivatives used to manage them.'},
+ {id:'trade',name:'Endur Platform',short:'Platform',icon:'landmark',fb:'P',
+  h:'How Endur <em>holds a deal</em>.',p:'What Endur is, how deals are modelled and booked, how statuses and events work, and how legs, profiles, resets and fixings fit together.'},
+ {id:'ops',name:'Endur Modules',short:'Modules',icon:'layers',fb:'M',
+  h:'Every manager, <em>screen by screen</em>.',p:'Trading, scheduling, market and reference data, admin, credit and risk, operations, settlement, accounting, services, APM and Report Builder.'},
+ {id:'risk',name:'Processes',short:'Processes',icon:'workflow',fb:'R',
+  h:'Run the book <em>from valuation to end of day</em>.',p:'Simulations, valuation and risk measures, the end-of-day sequence, and how to troubleshoot what goes wrong.'},
+ {id:'data',name:'Data & Scripting',short:'Data',icon:'database',fb:'D',
+  h:'Read the deal <em>straight from the tables</em>.',p:'How trades are stored, the main tables, SQL for Endur, AVS scripting and the ConneX integration framework.'},
+ {id:'tech',name:'Java Programming',short:'Java',icon:'coffee',fb:'J',
+  h:'Java for <em>Endur developers</em>.',p:'Java from the first program to OOP, then JVS, OpenJVS plugin development and a full worked plugin.'}
+];
+const ALL = {id:'all',name:'All',short:'All',icon:'layout-grid',fb:'◆',
+  h:'OpenLink Endur, <em>from the market to the code</em>.',p:'48 topics in six parts, from business fundamentals to the Endur platform, its modules, processes, data, scripting and Java. Follow the numbered order or open any topic directly.'};
+
+const SECS = [
+ {id:'overview',name:'Overview',icon:'book-open',fb:'1',a:'--s1'},
+ {id:'ideas',name:'Key ideas',icon:'lightbulb',fb:'2',a:'--s2'},
+ {id:'flow',name:'Workflow',icon:'list-ordered',fb:'3',a:'--s3'},
+ {id:'system',name:'In Endur',icon:'server',fb:'4',a:'--s4'},
+ {id:'example',name:'Worked example',icon:'calculator',fb:'5',a:'--s6'},
+ {id:'check',name:'Quick check',icon:'target',fb:'6',a:'--s5'}
+];
+const T = (n,cat,title,sub,icon,mins,o) => Object.assign({id:'m'+String(n).padStart(2,'0'),cat,code:String(n).padStart(2,'0'),title,sub,icon,fb:title[0],mins},o);
+
+const ITEMS = [
+/* ===================== BUSINESS FUNDAMENTALS ===================== */
+T(1,'found','CTRM / ETRM Introduction','What these systems manage and where they are used','globe',12,{
+ summary:'What a CTRM or ETRM system is, what it manages and who uses it.',
+ overview:[
+  'A CTRM (Commodity Trading and Risk Management) system records commodity trades and manages everything that follows from them. An ETRM (Energy Trading and Risk Management) system is the same idea focused on energy: crude, refined products, natural gas, LNG, power and emissions.',
+  'The system covers the whole life of a trade. The front office captures the deal, the middle office checks credit and market risk and values the position, and the back office confirms, schedules physical delivery, settles cash, invoices and sends accounting entries to the ERP.',
+  'Users include oil and gas majors, utilities, trading houses and banks. Endur is one of the best-known ETRM systems.'],
+ ideas:[
+  ['Trade capture','Recording physical and financial deals, OTC and exchange-traded.'],
+  ['Risk','Positions, MtM, PnL, VaR and credit exposure.'],
+  ['Logistics','Nominations, transport, storage and actual volumes for physical deals.'],
+  ['Settlement','Confirmations, invoices, payments and netting.'],
+  ['Accounting','Sub-ledger postings sent to the ERP general ledger.'],
+  ['ETRM vs ERP','The ETRM covers the trading and risk lifecycle. The ERP, such as SAP, covers enterprise finance, procurement and the general ledger.']],
+ checks:[
+  {q:'What does the E in ETRM stand for, and how does it differ from CTRM?',a:'Energy. A CTRM covers all commodities; an ETRM focuses on energy.'},
+  {q:'Does an ETRM replace the ERP?',a:'No. It sends settlement and accounting data to the ERP through interfaces.'}]}),
+
+T(2,'found','Energy, Crude Oil & Refining','Energy types, fossil fuels, crude quality, benchmarks, OPEC, refining','droplet',18,{
+ summary:'Energy types, crude oil quality, benchmarks, OPEC, refining and spreads.',
+ overview:[
+  'Energy is renewable (solar, wind, hydro, geothermal) or non-renewable. Fossil fuels (crude oil, natural gas and coal) supply about 80% of global energy consumption. They formed over millions of years as buried organic matter was turned into hydrocarbons by heat and pressure; about 85–90% of oil and gas reserves sit in sedimentary rock basins.',
+  'Crude oil, or petroleum, is a natural mixture of hydrocarbons. Its quality drives its price: lighter and lower-sulphur crude is easier to refine and usually worth more. Contracts are priced as a benchmark plus or minus a differential, for example Brent + $2/bbl.',
+  'Refining separates crude into products by boiling point in a fractionating column (fractional distillation). Cracking breaks heavy molecules into lighter ones. Refinery margins are measured with spreads.'],
+ ideas:[
+  ['API gravity','API = 141.5 / SG − 131.5. Above 31 is light, 22–31 medium, below 22 heavy.'],
+  ['Sulphur','Sweet = low sulphur (commonly below 0.5%), sour = higher sulphur.'],
+  ['Other properties','Viscosity, flash point, water content and wax content.'],
+  ['Benchmarks','WTI (USA, light sweet), Brent (North Sea, most used), Dubai/Oman (medium sour), Tapis, OPEC Basket.'],
+  ['OPEC / OPEC+','Oil exporters that manage supply to stabilise prices; OPEC+ adds allies such as Russia. HQ Vienna.'],
+  ['Crack spread','Value of products minus cost of crude, e.g. 3:2:1 (3 crude → 2 gasoline + 1 distillate).'],
+  ['Spark / dark spread','Power price minus gas (spark) or coal (dark) cost × heat rate.'],
+  ['Blending','Mixing crudes to meet product specs and lower operating cost.']],
+ table:{cap:'Fractional distillation',head:['Fraction','Temperature','Use'],rows:[
+  ['Refinery gas','~20°C','LPG, fuel'],['Gasoline','~150°C','Vehicles'],['Kerosene','~220°C','Jet fuel'],
+  ['Diesel','~300°C','Engines'],['Fuel oil','~370°C','Power plants, ships'],['Residue','>370°C','Bitumen, lubricants, wax']]},
+ example:{title:'API gravity and spark spread',body:[
+  'Specific gravity 0.85: 141.5 / 0.85 − 131.5 = 166.47 − 131.5 = 34.97° API, so a light crude.',
+  'Power at €90/MWh, gas at €30/MWh, heat rate 2.0: spark spread = 90 − 30 × 2.0 = €30/MWh margin.']},
+ checks:[
+  {q:'API gravity above 31 means the crude is…',a:'Light.'},
+  {q:'What does a 3:2:1 crack spread mean?',a:'3 barrels of crude produce 2 of gasoline and 1 of distillate.'}]}),
+
+T(3,'found','Oil & Gas Supply Chain, Logistics & Shipping','Upstream to downstream, transport, Incoterms, shipping docs','ship',16,{
+ summary:'Upstream, midstream and downstream; pipelines and tankers; Incoterms and shipping documents.',
+ overview:[
+  'The supply chain has three segments. Upstream explores, drills and produces. Midstream transports by pipeline, tanker or barge, stores, and in many definitions refines. Downstream moves refined products through tank farms and depots to retail.',
+  'Pipelines are the most common and safest route and are monitored around the clock with SCADA. Products move through them in batches with interface layers to limit mixing. Tankers are classed by deadweight tonnage; larger ships carry oil at a lower cost per barrel.',
+  'Each stage from extraction to delivery carries cost, risk and possibly a change of ownership. Incoterms say who pays and when risk passes.'],
+ ideas:[
+  ['Time charter','Ship rented for a period (3–20 years for LNG): daily rate plus bunker fuel and port charges.'],
+  ['Voyage / spot charter','Ship hired for one journey; rates are volatile.'],
+  ['Bill of Lading','Legal proof of ownership needed to claim goods.'],
+  ['Letter of Credit','Bank guarantee that the seller will be paid.'],
+  ['Demurrage','Penalty for delays beyond the allowed loading or unloading time, pro-rated by hour.'],
+  ['Invoices','Provisional first, final after actual loaded or unloaded quantities.']],
+ table:{cap:'Incoterms',head:['Term','Cost','Risk passes'],rows:[
+  ['EXW','Buyer pays all costs','At seller’s site'],['FOB','Seller until loaded on buyer’s ship','When loaded'],
+  ['CFR','Seller pays freight','On loading'],['CIF','Seller pays cost, freight, insurance','After loading'],
+  ['DES / DAP','Seller bears all costs to destination','At destination']]},
+ checks:[
+  {q:'Under FOB, when does risk pass to the buyer?',a:'When the cargo is loaded at the port.'},
+  {q:'What is demurrage?',a:'A penalty for delay beyond the allowed loading or unloading time.'}]}),
+
+T(4,'found','Natural Gas & LNG','Gas chain, LNG value chain, contracts, pricing, hedging, scheduling','flame',18,{
+ summary:'The gas chain, the five-stage LNG value chain, pricing, SPA terms, hedging and fees.',
+ overview:[
+  'Natural gas is mainly methane. It is colourless and odourless, so an odorant is added. It moves from reservoir through gathering, processing, compression and pipelines to the city gate, and on to power plants, industry and homes.',
+  'LNG is gas cooled to about −162°C, which reduces its volume about 600 times so it can be shipped. Cost at $10/MMBtu splits roughly 50% liquefaction, 30% shipping and 20% regasification.',
+  'LNG is priced as oil-indexed (for example JCC), hub-indexed (Henry Hub, TTF, NBP) or a hybrid formula. An S-curve adds a floor and ceiling. Averaging conventions: 301 = last month’s average, 302 = previous 2 months, 303 = previous 3 months.'],
+ ideas:[
+  ['Five LNG stages','Exploration and production, liquefaction, transportation, regasification (terminal or FSRU), end sale.'],
+  ['BOG','Boil-off gas lost in transit; the contract decides who bears it. The maximum allowed is MABO.'],
+  ['Contract terms','Spot, short-term (<5 years), medium (5–10), long-term (>10, take-or-pay), tolling.'],
+  ['SPA volumes','ACQ, MCQ and DCQ: annual, monthly and daily contract quantity, usually ±5% tolerance.'],
+  ['Take-or-pay','Buyer takes the minimum or pays; seller delivers the minimum or compensates.'],
+  ['ADP','Annual Delivery Program with 90-day visibility.'],
+  ['Cargo diversion','Changing destination for arbitrage; profit may be shared.'],
+  ['Hedging','JKM or Brent futures, swaps and options.']],
+ example:{title:'Formula price',body:['Price = 1.5 + 0.15 × 30-day average Brent. With Brent at $80: 1.5 + 0.15 × 80 = $13.50/MMBtu.']},
+ checks:[
+  {q:'By how much does liquefaction reduce gas volume?',a:'About 600 times.'},
+  {q:'What does averaging convention 303 mean?',a:'The average of the previous three months.'}]}),
+
+T(5,'found','Power & Utilities','Electricity as a commodity, markets, loads, tariffs, PPAs','zap',16,{
+ summary:'Why power is different, its value chain, load types, tariffs, markets and PPAs.',
+ overview:[
+  'Electricity cannot be stored at scale without batteries or pumped storage, is consumed the moment it is generated, and has cyclical demand by hour, weekday and season. It moves only over transmission lines, so there are no Incoterms.',
+  'The value chain runs generation, step-up transformer, transmission, step-down, distribution and consumer. Liberalisation replaced integrated monopolies with generators, TSOs, DSOs and retailers.',
+  'Power trades on exchanges (futures and options, plus day-ahead and intraday spot markets) and OTC (bilateral contracts and PPAs).'],
+ ideas:[
+  ['Base load','Continuous 24×7 demand, served by coal and nuclear.'],
+  ['Peak load','Short spikes such as summer afternoons, served by gas turbines and diesel.'],
+  ['Tariffs','Fixed charges, variable per-kWh charges, time-of-day rates and feed-in tariffs.'],
+  ['Day-Ahead Market','Bids and offers are matched to set the Market Clearing Price (MCP) before gate closure.'],
+  ['Intraday Market','Near real-time sessions that balance deviations.'],
+  ['PPA','Long-term (12–15+ years) contract between generator and buyer, common for renewables.'],
+  ['Transmission losses','Who bears them depends on the contract.']],
+ example:{title:'Power volume',body:['10 MW base load × 24 hours × 30 days = 7,200 MWh.']},
+ checks:[
+  {q:'What does the day-ahead market produce?',a:'The Market Clearing Price (MCP).'},
+  {q:'Why are there no Incoterms for power?',a:'It is delivered only over transmission lines.'}]}),
+
+T(6,'found','Trading, Markets & Participants','Why trade, hedging, venues, commodities, participants','users',14,{
+ summary:'Why companies trade, hedging, exchange vs OTC, commodity types, participants and venues.',
+ overview:[
+  'Trading is buying or selling a commodity or derivative for profit or to manage risk. There are three reasons: hedging (reducing risk), speculation (profiting from expected moves) and arbitrage (riskless profit from price differences).',
+  'A hedge takes an equal quantity in the opposite direction in another market. A refiner who is short physical crude takes a long hedge; a producer who is long physical takes a short hedge.',
+  'Exchange trades go through an intermediary and clearing house, are standardised and need margin. OTC trades are directly between two parties, customised, and carry more credit risk.'],
+ ideas:[
+  ['Physical trades','Actual product moves: crude cargoes, LNG, agricultural produce.'],
+  ['Paper trades','Derivatives that take value from an underlying: futures, forwards, swaps, options.'],
+  ['Hard commodities','Mined or extracted: crude, gas, metals.'],
+  ['Soft commodities','Agricultural and livestock: wheat, sugar, coffee, cattle.'],
+  ['Physical players','Producers, refiners, utilities.'],
+  ['Trading houses','Buy from producers and sell to end users, often back-to-back.'],
+  ['Financial institutions','Hedge exposure and trade for profit.']],
+ table:{cap:'Venues',head:['Feature','Spot','OTC','Exchange'],rows:[
+  ['Contract','Customised','Customised','Standardised'],['Delivery','Immediate','Future','Rare (mostly cash)'],
+  ['Credit risk','Counterparty','Counterparty','Exchange (very low)'],['Fees','None','None','Exchange fees']]},
+ example:{title:'Arbitrage and a hedge',body:[
+  'WTI at $90.50 on NYMEX and $91.25 on ICE: buy on NYMEX, sell on ICE, lock in $0.75/bbl.',
+  'Crude at $90 is expected to rise to $100. A refinery agrees to buy at $95 for three months and is protected from the rise.']},
+ checks:[
+  {q:'Name the three reasons to trade.',a:'Hedging, speculation and arbitrage.'},
+  {q:'A refiner short physical crude takes which hedge?',a:'A long hedge.'}]}),
+
+T(7,'found','Risk Management','Market, credit, operational risk in detail','alert-triangle',14,{
+ summary:'Market, credit, operational and legal risk, how each is managed, and VaR methods.',
+ overview:[
+  'Market risk comes from things the company cannot control: commodity prices, freight rates, volumes a counterparty cannot deliver, exchange rates and interest rates. It is managed with hedging, VaR and stress tests.',
+  'Credit risk is a counterparty not paying or not delivering, or a downgrade in its rating, caused by bankruptcy, fraud or liquidity problems. It is reduced with collateral, parent company guarantees and bank guarantees.',
+  'Operational risk comes from people, processes, systems and external events, and often has knock-on effects on market or credit risk. Legal risk is contracts that cannot be enforced, reduced with master agreements.'],
+ ideas:[
+  ['VaR methods','Parametric, Monte Carlo and historical.'],
+  ['Stress testing','How the portfolio behaves in extreme conditions.'],
+  ['Hedgers','Protect against adverse price moves.'],
+  ['Speculators','Bet on price direction and accept risk.'],
+  ['Arbitrageurs','Lock in riskless profit across markets.'],
+  ['Freight risk','A canal blockage lengthens voyages and raises freight and prices.']],
+ table:{cap:'Risk types',head:['Risk','Examples','Management'],rows:[
+  ['Market','Price, volatility, volume, FX, rates','Hedging, VaR, stress testing'],
+  ['Credit','Counterparty default, rating change','Collateral, guarantees'],
+  ['Operational','People, processes, systems, external','Controls and processes'],
+  ['Legal','Contract enforceability','Master agreements']]},
+ checks:[
+  {q:'Name the three VaR methods.',a:'Parametric, Monte Carlo and historical.'},
+  {q:'How is credit risk reduced?',a:'Collateral, parent company guarantees and bank guarantees.'}]}),
+
+T(8,'found','Derivatives Explained','Forwards, futures, options, swaps, CDS, collateral','repeat',20,{
+ summary:'Forwards, futures with margin and daily MTM, options, swaps, IRS, currency swaps and CDS.',
+ overview:[
+  'A derivative takes its value from an underlying such as crude, gas or an interest rate. Forwards are OTC and customised, have no margin, carry high default risk and are mostly cash-settled.',
+  'Futures are standardised exchange contracts. You post initial margin, keep a maintenance margin, and get a margin call if the balance falls below it. Gains and losses are settled daily (MTM) so neither side defaults. Leverage magnifies profit and loss.',
+  'An option gives the buyer a right, not an obligation, for a premium. Swaps exchange fixed for floating cash flows against an index such as Platts or Argus and are cash-settled.'],
+ ideas:[
+  ['Basis','Futures price minus spot price.'],
+  ['Call / put','Right to buy / right to sell. Long call is bullish, long put bearish.'],
+  ['European / American','Exercise only at expiry / any time before expiry.'],
+  ['ITM / ATM / OTM','A call is in the money when spot is above strike; a put when spot is below strike.'],
+  ['IRS','One side pays fixed, the other floating (SOFR); only the net difference is exchanged.'],
+  ['Currency swap','Principal and interest exchanged in two currencies.'],
+  ['CDS','Insurance against a bond default.']],
+ table:{cap:'Option positions',head:['Position','Max loss','Max profit'],rows:[
+  ['Call buyer','Premium','Unlimited'],['Call seller','Unlimited','Premium'],['Put buyer','Premium','Strike − premium'],['Put seller','High','Premium']]},
+ example:{title:'Futures MTM and a commodity swap',body:[
+  'Buy a future at ₹200, lot 1,000. Prices close at 210, 235 and 230 on three days: +10k, +25k, −5k. Total +₹30,000 = (230 − 200) × 1,000.',
+  'Swap fixed at $100 against Platts: if the floating price is 105, the fixed payer gains $5/bbl; if 95, it loses $5/bbl.']},
+ checks:[
+  {q:'What is the most a call buyer can lose?',a:'The premium.'},
+  {q:'With 10% margin, what is the leverage?',a:'10 times.'}]}),
+
+T(9,'found','Carbon / Emissions Trading','Cap-and-trade, certificates, futures and options','leaf',12,{
+ summary:'Why carbon markets exist, how cap-and-trade works and the instruments traded.',
+ overview:[
+  'Carbon trading is a market-based way to cut greenhouse gas emissions by buying and selling emission allowances based on actual output. It rewards cleaner technology, enforces regulatory caps and lets companies sell unused allowances.',
+  'Under cap-and-trade, a regulator sets a cap and issues allowances. Emissions are monitored; a company that emits more than its allowances buys the difference, and one that emits less can sell. Regulators audit compliance.',
+  'Carbon certificates, futures and options are traded, often purely financially. In an ETRM, carbon curves arrive daily from market data feeds into Market Manager and are copied to historical prices.'],
+ ideas:[
+  ['Carbon certificate','A tradable right to emit a set amount of CO₂e.'],
+  ['Futures','Lock in the future price of allowances.'],
+  ['Options','Flexible hedging with limited downside.']],
+ example:{title:'Cap-and-trade',body:['Allowance 100,000 t, actual emissions 112,000 t: buy 12,000 t. At €80/t that costs €960,000. A firm emitting 90,000 t against the same allowance can sell 10,000 t.']},
+ checks:[{q:'A company emits more than its allowances. What must it do?',a:'Buy allowances for the excess.'}]}),
+
+/* ===================== ENDUR PLATFORM ===================== */
+T(10,'trade','Endur Overview','What Endur is, who uses it, architecture & managers','landmark',18,{
+ summary:'What Endur is, who uses it, its interfaces, the managers and the scripting options.',
+ overview:[
+  'Endur (formerly OpenLink Endur) is an ETRM system. It supports the whole trade lifecycle, from trade capture to risk management, settlement and accounting, plus physical logistics. OpenLink Software created it in 1992 and ION Group acquired it in 2018.',
+  'Endur covers energy markets: crude, electricity, natural gas, refined products, metals, weather and emissions. Findur covers financial markets: interest rates, FX, bonds and loans or deposits. Users include oil and gas majors, utilities, investment banks and commodity trading firms.',
+  'The work is split into managers. Each is a desktop application for one area, and all of them share one central database.'],
+ tip:'Table names, status ids, instrument names and menus differ by version and firm. Check anything you rely on in your own environment.',
+ ideas:[
+  ['Key features','Full lifecycle for physical and financial deals, OTC and exchange; risk with vols and correlations; MtM and VaR; automatic historical prices; automatic confirmations and invoices; end of day.'],
+  ['Market data in','Bloomberg, ICE, CME, Platts, consolidators such as MorningStar.'],
+  ['Trades in','Exchange trade capture from ICE and CME.'],
+  ['Physical','Pipeline ticketing systems.'],
+  ['Accounting out','ERP such as SAP.'],
+  ['AVS','Legacy C-like scripting; deprecated but widely used.'],
+  ['JVS','Java scripting for reports, templates, EOD logic and validations.'],
+  ['OpenComponents','Object-oriented .NET or Java for advanced integrations and plugins.']],
+ table:{cap:'Managers',head:['Manager','Purpose','Office'],rows:[
+  ['Trading Manager','Trade capture, editing, querying, ad-hoc simulations, scripts and tasks','Front'],
+  ['Market Manager','Prices, curves, volatilities, correlations','Middle'],
+  ['Reference Manager','Parties, portfolios, personnel, accounts, settlement instructions, agreements','Middle'],
+  ['Credit Manager','Counterparty credit limits, exposure','Middle'],
+  ['Risk Manager','Market risk limits, Greeks, PnL monitoring','Middle'],
+  ['Admin Manager','User access, security groups, info fields, user tables, static data','Back'],
+  ['Accounting Manager','Sub-ledger accounting','Back'],
+  ['Operations Manager','Fixings, batch validation, settlement, batch sims, ops services','Back'],
+  ['Service Manager','Server workflows, task scheduling, EOD, ConneX','Technical']]},
+ system:[
+  ['F12','Launch Available Services. Type a screen name; start with / to search anywhere in the name.'],
+  ['Ctrl+F9','Ad-hoc Query Viewer for read-only SQL.'],
+  ['Olisten','Console for information and errors; Ctrl+F8 turns on tracing.']],
+ checks:[
+  {q:'Which manager owns counterparty credit limits?',a:'Credit Manager.'},
+  {q:'What is the difference between Endur and Findur?',a:'Endur covers energy and commodities; Findur covers financial markets.'}]}),
+
+T(11,'trade','Deal Concepts, Positions & Prerequisites','Deal types, positions, price curves and setup needed to book','file-text',16,{
+ summary:'OTC vs exchange deals, the forward contract, positions, price curves and what must exist before a deal can be booked.',
+ overview:[
+  'Deals are OTC (for example COMM-PHYS for a physical commodity) or exchange-traded (for example ENERGY-EXCH-PHYS or PWR-EXCH-FUT). Gas exchanges include ICE Futures Europe (formerly IPE), NYMEX and EEX. Physical deal types include forwards and futures; financial ones include options and swaps.',
+  'A forward contract is agreed now and settled later. It has an underlier (oil, gas), a notional amount (for example 500 barrels), a delivery price and a settlement date.',
+  'Positions show a deal across time and other attributes. The delivery (position) date breaks one deal into positions, each with a trade number, position date and period, attributes such as commodity and location, and quantity and price.',
+  'Every deal with future delivery must be mapped to a price curve. Universal is the current view of prices, Closing is the end-of-day snapshot, and Historical holds the official fixings used to calculate payments.'],
+ ideas:[
+  ['Index','Must exist with its product, hub, publisher and currency, e.g. NG-TTF-Heren.EUR.'],
+  ['Currency and holidays','Currency and holiday schedule must be set up.'],
+  ['Units','Unit of measure and conversions.'],
+  ['Location','Pipeline, zone and location for physical gas.'],
+  ['Party and portfolio','Counterparty, internal BU and LE, and a portfolio the trader can use.'],
+  ['Agreement','Master agreement between the parties.']],
+ checks:[
+  {q:'What breaks one deal into several positions?',a:'The delivery (position) date.'},
+  {q:'Which price set holds the official fixings?',a:'Historical.'}]}),
+
+T(12,'trade','Deal Lifecycle, Statuses & Events','From entry to accounting','refresh-cw',18,{
+ summary:'Statuses from Pending to Matured, amendments, cancellations, events and batch validation.',
+ overview:[
+  'A deal’s status tells Endur whether to act on it. Pending deals are created but not validated and have no events. New is an optional review step in two-step workflows. Validated deals have all their events and are fully active.',
+  'Amending a validated deal creates an Amended New version; once validated it becomes active and the old version becomes Amended. Cancellation is one-step or two-step depending on setup. When all events are complete the deal is Matured and drops out of simulations and accounting.',
+  'Statuses move one deal at a time or in bulk with Batch Validation. Operation services can run checks before a status change and block it, or act after it.'],
+ tip:'3 = Validated and 15 = Template are common default ids, but check trans_status before using them in code or reports.',
+ ideas:[
+  ['Events','Created on validation and stored in ab_tran_event: new, open, amend, close, settlement.'],
+  ['Deal number','deal_tracking_num never changes.'],
+  ['Tran number','tran_num changes with every amendment.'],
+  ['current_flag','1 marks the latest version.']],
+ table:{cap:'Status behaviour',head:['Status','Behaviour'],rows:[
+  ['Pending','Created, not validated, no events'],['New','Optional extra review step'],['Validated','All events created, fully active'],
+  ['Amended / Amended New','Old version becomes Amended; new version active once validated'],['Cancelled','One-step or two-step cancellation'],['Matured','All events complete, excluded from simulations and accounting']]},
+ flow:['Trader books the deal.','Credit and risk checks run.','Middle office validates it, singly or by batch.','Events are created.','Changes create an Amended New version, validated again.','Back office confirms, settles and invoices from the events.','Deal matures, or is cancelled.'],
+ system:[
+  ['Operations Manager > Daily Operations > Batch Validation','Run the query, highlight deals, Process > Process Batch Validate.'],
+  ['trans_status','Status id to name.'],['ab_tran_event','Lifecycle events.']],
+ snippet:{lang:'SQL',code:`-- open deals: validated with a payment still to come
+SELECT a.deal_tracking_num
+FROM   ab_tran a
+WHERE  a.tran_status = 3          -- Validated: check trans_status
+AND    EXISTS (SELECT 1 FROM profile p
+               WHERE p.ins_num = a.ins_num
+               AND   p.pymt_date >= (SELECT business_date FROM configuration));`},
+ checks:[
+  {q:'Which status creates events?',a:'Validated.'},
+  {q:'What happens to the old version when an amendment is validated?',a:'It becomes Amended.'}]}),
+
+T(13,'trade','Deal Modelling & ComSwap Example','Physical vs financial, deal attributes, multi-leg swaps, modelling checklist','git-branch',16,{
+ summary:'How physical and financial deals are modelled, the attributes a deal needs, and how a multi-leg commodity swap is set up.',
+ overview:[
+  'A physical deal moves product: it needs volume and unit, commodity, location (pipeline, zone, meter or port), delivery period, fixed or index price, payment currency and offset, and a holiday schedule. Booking it creates delivery periods and, for scheduling, parcels.',
+  'A financial deal settles in cash. A commodity swap (ComSwap) has a fixed leg (fixed price × volume) and a floating leg (index price × volume); the net amount is the PnL. Each leg is a row in parameter, and each period of each leg is a row in profile.',
+  'Before modelling, write down every attribute the business needs and check Endur can hold it in a standard field, a Tran Info field or a user table.'],
+ ideas:[
+  ['Physical leg','Market valuation leg; price usually from the market curve.'],
+  ['Financial leg','The settlement obligation, often index-based.'],
+  ['Legs','Numbered by param_seq_num; more legs can be added.'],
+  ['Basis swap','Floating against floating.'],
+  ['Checklist','Instrument, parties, portfolio, dates, legs, indexes, pricing, units, payment terms, holidays, custom fields.']],
+ example:{title:'Commodity swap with notional',body:['Notional 1,00,000 bbl, fixed ₹2,500. If spot is 2,400 the fixed payer pays ₹25 crore and receives ₹24 crore, a loss of ₹1 crore. At 2,550 it gains ₹50 lakh.']},
+ checks:[
+  {q:'What does a basis swap exchange?',a:'Floating for floating.'},
+  {q:'Which table holds one row per leg?',a:'parameter.'}]}),
+
+T(14,'trade','Swaps & IRS Deal Screen','Deal tabs, reset/profile data, indexes','arrow-left-right',14,{
+ summary:'The tabs on a swap deal screen, where reset and profile data appear, and the projection and discount indexes.',
+ overview:[
+  'A swap deal screen has the usual tabs: Primary (parties, portfolio, dates, legs), Profile (periods, payment dates, notional), Resets (index, fixing dates, holiday schedule, projection method) and Cash Flow (fees and adjustments).',
+  'Each floating leg needs two curves. The projection index (proj_idx) forecasts the floating price or rate. The discount index (disc_idx) turns future cash flows into present value.',
+  'An interest rate swap exchanges fixed for floating interest on a notional; only the net amount is paid and no principal changes hands.'],
+ ideas:[
+  ['proj_idx','Projects future cash payments.'],
+  ['disc_idx','Discount curve used for present value.'],
+  ['Reset dates','When each floating rate or price is set.'],
+  ['Payment offset','Days after the period end when payment is due.']],
+ system:[['parameter.proj_idx / disc_idx','Curves used by each leg.'],['profile','Payment periods per leg.'],['reset','Fixings per leg and period.']],
+ checks:[{q:'What is the difference between proj_idx and disc_idx?',a:'proj_idx projects future cash flows; disc_idx discounts them to present value.'}]}),
+
+T(15,'trade','Parameter, Profile, Reset & Fixing','Reading legs, schedules and fixings correctly','list',16,{
+ summary:'How legs, payment periods and resets are stored, and how fixing turns unknown prices into known ones.',
+ overview:[
+  'parameter holds one row per leg: side, pay or receive, fixed or floating, index and currency. It is a view over ins_parameter. profile holds one row per leg per period: start and end, payment date and notional. reset holds the fixing points for floating legs: reset date, RFIS date, index, status and value.',
+  'Results label legs as deal_leg (param_seq_num) and periods as deal_pdc (profile_seq_num). One deal has many legs, each leg many periods, and each floating period many resets, so joins multiply rows quickly.',
+  'Instrument fixing applies historical prices to unknown resets so they become known. Fixed rows show brown; unfixed rows show grey. To correct a fixed value, unfix it then fix it again.'],
+ tip:'Leg numbering (param_seq_num) usually starts at 0. Check for an extra header row before assuming legs are 0 and 1.',
+ ideas:[
+  ['deal_leg','param_seq_num.'],['deal_pdc','profile_seq_num.'],
+  ['RFIS date','The date the price is taken from; can differ from the reset date.'],
+  ['Re-fixing','Unfix first, then fix. Overwriting is not allowed.']],
+ snippet:{lang:'SQL',code:`SELECT a.deal_tracking_num,
+       p.param_seq_num    AS deal_leg,
+       pr.profile_seq_num AS deal_pdc,
+       pr.start_date, pr.end_date, pr.pymt_date
+FROM   ab_tran a
+JOIN   parameter p  ON p.ins_num = a.ins_num
+JOIN   profile  pr ON pr.ins_num = p.ins_num
+                  AND pr.param_seq_num = p.param_seq_num
+WHERE  a.deal_tracking_num = 12345
+AND    a.current_flag = 1
+ORDER  BY deal_leg, deal_pdc;`},
+ checks:[
+  {q:'deal_pdc corresponds to which column?',a:'profile.profile_seq_num.'},
+  {q:'How do you correct a wrong fixed reset?',a:'Unfix it, then fix it again.'}]}),
+
+T(16,'trade','Core Technical Concepts','Fixing, olisten, SCRENG, legs, dates','cpu',14,{
+ summary:'Instrument fixing, Olisten, SCRENG, legs, the three system dates and useful lookups.',
+ overview:[
+  'Instrument fixing sets the price or rate for a trade on a date by applying historical prices to unknown resets. Olisten is a console that shows information and errors for local or remote sessions; Ctrl+F8 turns on tracing and helps spot database round trips.',
+  'SCRENG (script engine) is an independent process that runs a script; each run is a job, visible from the gear icon on the Master Central control panel.',
+  'Endur keeps three dates in the configuration table. Trading date is the default booking date. Business date drives end of day and valuation. Processing date is used by back office and accounting. End-of-day simulations use closing prices; intraday simulations use universal prices.'],
+ ideas:[
+  ['Option deals','Find them in ins_option, then join to ab_tran.'],
+  ['Physical tables','comm_phys_header, comm_phys_detail, comm_schedule_detail.'],
+  ['Insert from script','Get a transaction pointer, set fields with TRANF, insert with TRAN_InsertByStatus.'],
+  ['Read a CSV','TABLE_InputFromCSVFile.'],
+  ['Stored procedures','Names should start with USER_ and the Endur DB user needs execute rights.']],
+ checks:[
+  {q:'Where are the trading, business and processing dates stored?',a:'The configuration table.'},
+  {q:'What is SCRENG?',a:'The script engine process; each script run is a job.'}]}),
+
+/* ===================== ENDUR MODULES ===================== */
+T(17,'ops','Trading Manager','Deal capture, queries, blotters, scripts and tasks','arrow-left-right',22,{
+ summary:'Deal capture, toolsets and instruments, the Trade Blotter, Trade Query, templates, Task Editor and Desktop Builder.',
+ overview:[
+  'Trading Manager is where trades are entered, retrieved and viewed, reports are run, and ad-hoc simulations are run on the fly. The deal capture screen is for one deal: choose the instrument in the Ins Type field (Trading Manager > New Instrument). The Trade Blotter is a spreadsheet-like screen for bulk entry.',
+  'A toolset groups similar instrument types that follow the same conventions (Power, Commodity, LoanDep, Swap, FX). An instrument is the template for a deal type, such as COMM-PHYS, COMM-STOR or PWR-PHYS. Each deal gets deal, transaction and instrument numbers.',
+  'Deals arrive by STP through gateways or are entered by hand. Templates and Clear-to-Trans speed up repeated booking.'],
+ ideas:[
+  ['Instrument classes','Unique (one OTC deal), Shared (holding instrument for exchange trades), Perpetual (no maturity, e.g. FX, cash).'],
+  ['Internal trades','Intercompany (two LEs in one group) and interbook (two portfolios of one LE) create offset trades.'],
+  ['Templates','Fields already filled in; status 15 in ab_tran.'],
+  ['Clear-to-Trans','Clone a deal, clear identifiers, change what differs, save as new.'],
+  ['Trade Query','Up to 5 sub-queries, include and exclude logic, operators such as between and not equal.'],
+  ['Task Editor','A task combines main, param, output and page viewer scripts with a runsite.'],
+  ['Desktop Builder','Workspaces with tabs for physical, financial, transit and cash trades.']],
+ table:{cap:'Pricing methods',head:['Type','Description'],rows:[
+  ['Fixed','A set value, e.g. $5/MMBtu'],['Index','External index such as Platts or ICE Brent'],
+  ['Formula','Index + fixed, index + index, weighted averages'],['Tiered','Volume bands: 0–10,000 at A, 10,000–30,000 at B, above at C']]},
+ system:[
+  ['Trading Manager > New Instrument','Single deal capture.'],
+  ['Blotter > Trade Blotter > Configurations > Configure Input Blotter','Choose template or instruments, index and toolset.'],
+  ['View > Transaction Viewer','Full details of a selected deal.'],
+  ['View > Position Viewers > Real-Time Position Viewer','Live positions.'],
+  ['AVS > Script Editor / Task Editor','Scripts and tasks.']],
+ example:{title:'Tiered price',body:['25,000 MMBtu with A = $3.00 and B = $2.80: 10,000 × 3.00 + 15,000 × 2.80 = $72,000.']},
+ checks:[
+  {q:'What status does a template have in ab_tran?',a:'15.'},
+  {q:'Which instrument class is used for exchange-traded deals?',a:'Shared.'}]}),
+
+T(18,'ops','Scheduling – C-Motion / G-Motion','Nominations, parcels, cargoes, events and tickets','truck',22,{
+ summary:'Commodity scheduling, C-Motion and G-Motion, nominations, parcels, transit and storage deals, events and gas scheduling.',
+ overview:[
+  'Commodity scheduling is the planning, execution and monitoring of the physical movement of oil, gas or power from seller to buyer. Besides price and tenure, a trade carries logistics: ports, freight company, vessel or pipeline, taxes, insurance, loading plans, and quantity and quality.',
+  'C-Motion is used for commodities such as oil, and G-Motion for gas. C-Motion records logistics, creates and groups nominations, creates transit and storage deals, links parcels to cargoes, and processes events and tickets.',
+  'A nomination assigns a specific volume from a physical trade to an actual delivery in a defined period, with a delivery window, quantity, location, vessel or pipeline and Incoterm. Each has a unique Delivery ID. Once actualized it cannot be changed and settlement and PnL use the actual volume.'],
+ tip:'A nomination must match at least one parcel’s date range, otherwise it cannot be created.',
+ ideas:[
+  ['COMM-PHYS / LNG-PHYS','Physical buy and sell trades.'],
+  ['COMM-TRANSIT','Transport, created automatically with the nomination.'],
+  ['COMM-STORAGE','Storage during transit or before delivery.'],
+  ['Parcel','Part of the deal volume with its own dates; Parcel ID and Parcel Group ID.'],
+  ['Parcel volume types','Trading (default), Unscheduled, Nominated or Scheduled.'],
+  ['Events','Scheduled and actual load and discharge dates, Bill of Lading, deemed date.'],
+  ['Measurements','Density, sulphur, temperature, quality adjustments; these change settlement values.'],
+  ['Gas volume types','Trading, Nominated (with the TSO), Scheduled, Unscheduled, Allocated, BAV.']],
+ flow:['Book the physical buy and sell; parcels are created.','Review Parcel Management.','Open the C-Motion Workbench and run a Deal Query.','Create a cargo if needed.','Create the nomination and link parcels to the cargo.','Move the status Planned, Scheduled, Estimated, Actualized.','Record events and tickets.','Review the nomination history.'],
+ system:[
+  ['C-Motion Workbench','Cargoes, nominations, ports, windows, volume, vessel, voyage.'],
+  ['Trading Manager > Blotter > Scheduling > Gas Scheduling and Nomination','Gas scheduling.'],
+  ['comm_schedule_detail','Schedule data.']],
+ example:{title:'Gas imbalance',body:['When entry and exit volumes differ, the difference is an imbalance and can be booked as a COMM-IMB deal so it is valued and charged.']},
+ checks:[
+  {q:'What is the final nomination status?',a:'Actualized.'},
+  {q:'Which deal is created automatically with a nomination?',a:'COMM-TRANSIT.'}]}),
+
+T(19,'ops','Market Manager','Indexes, curves, grid points, vols and correlations','line-chart',20,{
+ summary:'Index types, datasets, grid points, creating and authorising indexes, historical prices and spot FX.',
+ overview:[
+  'Market Manager is the pricing engine. It holds all the market data used to value deals and calculate risk: prices, rates, volatilities and correlations. Everything is stored as an index.',
+  'A standard index is a single market view. A composite index is built from other indexes with a formula, for example 50% A + 30% B + 20% C. A child index is created from a parent and inherits its structure and risk. Official indexes (O) are used for validation and end-of-day valuation; custom indexes (C) for pricing and simulations.',
+  'Universal holds the latest prices and only one exists. Closing holds the official end-of-day prices, one set per date. Historical holds past closes and is the source of fixings.'],
+ tip:'An index must have at least one grid point before it can be saved, and only Validated indexes are used.',
+ ideas:[
+  ['Grid points','Daily (1D, 2D), monthly (1M, 2M), symbolic (LOM). 0d is today, 1d tomorrow.'],
+  ['Business vs current date','Business date drives official processing; current date is your session date, for testing.'],
+  ['Save Personal','A dataset visible only to you.'],
+  ['Hourly historical prices','Used to value delivered power.'],
+  ['Spot FX index','Created from spot rates set up in Admin Manager > Currencies.'],
+  ['Constant fee index','Value entered once in input and copied daily to historical.']],
+ flow:['File > New Standard Index and enter the name.','Add grid points and save as a custom index (status Amended New).','Or import a definition from XML on the Price/Rate tab.','Authorise on the Miscellaneous tab so it becomes Validated.','Configure the feed or input value.','Set up Historical Price Configuration if needed and check historical = input.','Check the deal leg uses the index.'],
+ system:[
+  ['File > Query > Query Manager, or the Search icon','Load an index.'],
+  ['Right-click > Definition','Index fields and grid points.'],
+  ['Spot FX > Create Spot Index','Spot FX index.'],
+  ['idx_def','Index definitions.']],
+ checks:[
+  {q:'What status does a newly created index have?',a:'Amended New.'},
+  {q:'Which index type is used for end-of-day valuation?',a:'Official.'}]}),
+
+T(20,'ops','Reference Manager','Parties, personnel, portfolios, accounts, SIs, agreements','building-2',18,{
+ summary:'The corporate structure, party functions, personnel, portfolios, settlement instructions, accounts and agreements.',
+ overview:[
+  'Reference Manager defines internal and external entities: parties, portfolios, personnel, accounts, settlement instructions and agreements. The structure runs Party Group, Legal Entity, Business Unit, Portfolios, Personnel.',
+  'A party group is the whole corporate structure. A legal entity (LE) is a company recognised by law and holds contracts and party agreements. A business unit (BU) is a functional area such as a trading desk or settlement office; one party group has many BUs and a BU belongs to one group.',
+  'Internal BUs trade for portfolios, which are linked to personnel, BU and LE. Only mapped personnel can use the relevant BUs and LEs on trades.'],
+ ideas:[
+  ['Party details','Name, address, holiday schedule, accounts, settlement instructions.'],
+  ['Party functions','Trader, Broker, Exchange, Clearing House.'],
+  ['Personnel','Licensed (uses Endur), internal contacts, external contacts.'],
+  ['Portfolio properties','Trading or physical, restricted or unrestricted, allowed instruments and index subgroups, currency filter.'],
+  ['Settlement instructions','Currency, Nostro/Vostro account, IBAN/SWIFT, payment method, allowed instruments.'],
+  ['Accounts','Account number, class and currency; linked to settlement instructions.'],
+  ['Party agreements','ISDA, EFET, master confirmations between internal and external LE and BU.']],
+ flow:['Reference Manager > View > Personnel Maintenance.','Run the blank personnel query to list all users.','Select the user and open the Portfolio tab.','Tick the portfolios to grant and save.'],
+ system:[['party / party_group / party_function','Parties and their roles.'],['portfolio / portfolio_personnel','Portfolios and user access.'],['personnel / groups / user_to_group','Users and security groups.']],
+ checks:[
+  {q:'Which level holds settlement instructions?',a:'The business unit.'},
+  {q:'Name the three personnel types.',a:'Licensed, internal and external.'}]}),
+
+T(21,'ops','Admin Manager','Static data, security, data model extension','settings',20,{
+ summary:'The five Admin Manager tabs: static data, compliance, data model extension, energy administration and system administration.',
+ overview:[
+  'Admin Manager is the control centre for global admin data, static data, security and privileges, configuration and data model extensions. It has five tabs: General Administration, Compliance, Data Model Extension, Energy Administration and System Administration.',
+  'Security works as privileges assigned to a security group, and groups assigned to people, for example FO Trader, MO Analyst, Risk Manager and BO Settlement Analyst. This creates segregation of duties. A missing privilege blocks the action and shows the privilege ID.'],
+ ideas:[
+  ['Holiday schedule','Good and non-good business days; referenced by deals.'],
+  ['Broker fee types','Extra broker types selectable in the deal fee section.'],
+  ['Unit conversion','BBL to litre, GJ to MMBtu, with unit types.'],
+  ['Projection methods','How prices are taken from curves; affects valuation and PnL.'],
+  ['Link screen configuration','Which template opens for a toolset, e.g. Commodity → ComFut / ComSwap.'],
+  ['Compliance','Error Log Viewer, licensing, password admin, system shutdown.'],
+  ['Energy Administration','Pipeline → Zone → Location, valuation pools, volume type definitions.'],
+  ['System Administration','Ad-hoc Query Viewer, Plugin Bulk Import/Export, Plugin Editor.']],
+ table:{cap:'Data Model Extension',head:['Feature','Details'],rows:[
+  ['Info fields','Custom fields for deals (Tran Info), parties, agreements, fees, portfolios, cargo, nominations, pipelines'],
+  ['User tables','user_<name> for config values and mappings'],['User picklists','Dropdown values from a source table and column'],
+  ['UDW','User Data Worksheets with Retrieve, Edit and Save scripts'],['Simulation result configuration','UDSRs named UDSR_<name>']]},
+ checks:[
+  {q:'How are privileges given to a user?',a:'Privileges go to a security group, and the group is assigned to the person.'},
+  {q:'What does link screen configuration control?',a:'Which template opens for a toolset.'}]}),
+
+T(22,'ops','Tran Info, Date Sequences & Security','Custom fields, dates, security model, server node','key-round',14,{
+ summary:'The Tran Info window, date sequences, trade and business dates, the security model and creating a server node.',
+ overview:[
+  'The Tran Info window creates and edits custom transaction fields. A field can apply to all or selected toolsets and instruments and appears on the deal input screen. Buttons: Add Row, Delete Row and Copy Row.',
+  'A date sequence is a periodic set of dates generated by formulas defined by authorised users; names use only letters and underscores. Trade date is when the trade was done; business date drives end of day and valuation.',
+  'The security module sets privileges from broad (view Trading Manager) to precise (perform interest rate swaps). Administrators create security groups and assign users to them.'],
+ table:{cap:'Tran Info fields',head:['Field','Meaning','Column'],rows:[
+  ['ID','0 until saved, then a system id','tran_info_types.type_id'],['Label','Name on the deal screen','tran_info_types.type_name'],
+  ['Toolset','Applicable toolsets','tran_field_toolsets.toolset_id'],['Instruments','Applicable instruments','tran_field_instruments.instrument_id'],
+  ['Req’d','Mandatory','tran_info_types.required_flag'],['Save To DB','Stored with the deal','tran_info_types.save_to_db']]},
+ flow:['Service Manager > Server Management tab.','File > New Server Node.','Wait until the status is Online.','Save.'],
+ checks:[{q:'Where are Tran Info values stored?',a:'ab_tran_info.'}]}),
+
+T(23,'ops','Credit & Risk Manager','Exposure limits and monitoring','shield-check',12,{
+ summary:'Credit lines and trading limits, real-time checks at deal entry and limit monitoring.',
+ overview:[
+  'Credit Manager controls and monitors credit risk; counterparty credit lines are set there. Risk Manager controls and monitors market risk; trading limits are set there. Both are called exposure limits.',
+  'Credit is checked in real time when a deal is entered in Trading Manager, with a warning or a block. Usage and availability are monitored online. Collateral such as letters of credit and guarantees is captured. Risk Manager monitors Greeks, PnL, limits and risk simulations.'],
+ ideas:[
+  ['Credit lines','Limits per counterparty.'],['Trading limits','Market risk limits.'],
+  ['Warning vs block','A breach can warn or stop the deal.'],['Collateral','LCs and guarantees reduce exposure.']],
+ checks:[{q:'If the Credit or Risk service is offline, what happens?',a:'Deals cannot be validated.'}]}),
+
+T(24,'ops','Operations Manager','Daily operations, management and services','briefcase',14,{
+ summary:'Daily operations tabs, batch validation, instrument fixing, batch simulations and option exercise.',
+ overview:[
+  'Operations Manager runs daily operations: date roll, batch validation, price fixing and batch simulations for end of day.',
+  'Batch validation moves selected deals, such as New or Amended New, to Validated in bulk. Instrument fixing sets final prices for a valuation date; for a January contract, prices for 1–31 January are needed, filled from historical prices with forward prices for future dates. Batch simulations run many simulations together and store the results.'],
+ table:{cap:'Tabs',head:['Tab','Functions'],rows:[
+  ['Daily Operations','Batch Validation, Instrument Fixing, Report Viewer, Settlement Desktop, System Date Roll'],
+  ['Management','Management tools and configuration'],
+  ['Services','Batch Simulations, Operation Services, RTP (Real Time Position), TPM (Trade Process Management)']]},
+ ideas:[['Option exercise','Exercising American and European options.']],
+ checks:[{q:'Which tab holds Settlement Desktop?',a:'Daily Operations.'}]}),
+
+T(25,'ops','Operation Services (Pre/Post)','Automated scripts on status transitions','workflow',16,{
+ summary:'Pre-process and post-process services, how to set them up, and the rules for scripts that run in them.',
+ overview:[
+  'Operation services run scripts automatically when a defined event happens, such as a deal moving to Validated. A pre-process service runs before the change is saved and can block it; a post-process service runs after the change is saved.',
+  'In a pre-process the deal is not committed yet, so read it from memory, not the database. Use Retrieve_Tran for a copy and Retrieve_Original_Tran for the actual deal to change. To stop the change, call OPS_Service_Fail in AVS or OpService.serviceFail in Java. Logging an error does not stop it.'],
+ tip:'Never use EXIT_Terminate in an operation service script.',
+ flow:['Operations Manager > Services > Operation Services > File > New.','Enter name and service type, and pick pre or post.','Add the rule criteria (instrument, status transition).','Attach the script.','Save, authorise and bring Online.','To change it later: take it offline, edit, save, authorise, bring online.'],
+ ideas:[['Online flag','Must be on for the service to run.'],['Sequence','Order in which services run.'],['Criteria','Instrument and status transition that trigger it.']],
+ checks:[
+  {q:'Which function changes a deal inside a pre-process?',a:'Retrieve_Original_Tran.'},
+  {q:'Does logging an error fail the service?',a:'No. Use OPS_Service_Fail or OpService.serviceFail.'}]}),
+
+T(26,'ops','Settlement Desktop','Confirmations, invoices, payments','handshake',18,{
+ summary:'How Settlement Desktop turns deal events into confirmations, invoices and payments.',
+ overview:[
+  'Settlement Desktop creates and manages documents such as confirmations and invoices, with versions and a workflow, and produces and tracks their outputs. It is opened from Operations Manager > Daily Operations.',
+  'Documents are built from deal events. A settlement query picks the events, for example cash settlement events with status Known. Grouping criteria decide which lines go together, and netting can combine payables and receivables into one amount.',
+  'Each BU’s settlement instructions give the bank and payment details. Only validated deals produce documents.'],
+ ideas:[
+  ['Desktop definition','Loading query, document type, security group access, templates, data load and pre-generation scripts.'],
+  ['Statuses','Unprocessed, Generated, Sent or Send Failed, then Re-generate.'],
+  ['Output','PDF via Crystal Reports, email distribution, archive folders.'],
+  ['PPA','Prior period adjustment, approved in PPA Approvals.'],
+  ['Nostro','Our account at a bank, reconciled against actual balances.']],
+ flow:['Deal is validated and cash settlement events are created.','Settlement query loads the due events.','Lines are grouped and netted, documents generated.','Documents are checked.','Process & Output produces the PDF or email.','Payments are released and reconciled.'],
+ example:{title:'Netting',body:['We owe €1,000,000 on deal A; the counterparty owes €700,000 on B and €200,000 on C, all in EUR on the same date under a netting agreement. One payment of €100,000 replaces three.']},
+ checks:[{q:'Which deals produce settlement documents?',a:'Only validated deals.'}]}),
+
+T(27,'ops','Accounting Manager','Sub-ledger accounting','calculator',18,{
+ summary:'The sub-ledger, event definitions, posting methods, process groups and Event Explode.',
+ overview:[
+  'Accounting Manager is a fully integrated sub-ledger. It reads data in the Endur database, calculates values and posts or unposts them as debits and credits, which go to the ERP general ledger.',
+  'An event definition says what to post: the value (such as MTM), the criteria, the posting method and the designation (debit and credit accounts). Direct posting posts a value each time it passes the definition; reversal posts a to-date value and backs out the previous one.',
+  'Work is split into process groups such as Settlement, Accruals and MTM, run with Event Explode for a processing date.'],
+ tip:'Re-running accounting for a past date deletes that date’s entries and all later ones, then regenerates them. Coordinate with downstream systems first.',
+ table:{cap:'Posting methods',head:['Method','Behaviour'],rows:[
+  ['Direct posting','Posts each time the value passes the event definition'],['Reversal','Posts a to-date value and backs out the previous one'],
+  ['Daily','New entry each day'],['Daily with reversal','Today’s entry reversed tomorrow, new one posted'],['Incremental','Posts only the change (100 then 110 posts 10)']]},
+ ideas:[['Accruals group','Goods received but not yet paid.'],['Processing Monitor','Running and past runs, errors.'],['Tabs','General Entries, General Balances, Accounting Processing, FX Rates, Rule Definition Maintenance.']],
+ checks:[
+  {q:'Incremental posting: Day 1 = 100, Day 2 = 110. What posts on Day 2?',a:'10.'},
+  {q:'What does the Accruals process group cover?',a:'Goods received but not yet paid.'}]}),
+
+T(28,'ops','Service Manager','Workflows, servers, grid, ConneX','server',16,{
+ summary:'Application services, ConneX services, workflows, server management and the grid.',
+ overview:[
+  'Service Manager monitors and controls Endur’s services and servers. It has five tabs: Application Services, ConneX Services, Workflow Management, Server Management and Grid Management.',
+  'Application services do internal work such as credit and risk checks, APM, email and Report Builder. ConneX services connect Endur to outside systems. A workflow is a set of jobs run in order, manually, at startup or on a schedule. The grid (licensed) runs several engines per server with primary and backup schedulers.'],
+ ideas:[['Logs','Who started or stopped a service.'],['Grid Monitor','Which engines are in use.'],['Request Monitor','Requests sent to the grid.'],['Run site','Where a task runs; Inquiring then Running.']],
+ table:{cap:'Symptom and first check',head:['Symptom','Check'],rows:[
+  ['Deal validation fails','Credit or Risk service'],['APM blank','APM service'],['No emails','Mail service'],
+  ['Interface file missing','ConneX gateway'],['Workflow failed','Workflow Log tab'],['Task will not start','Server availability']]},
+ checks:[{q:'Deals cannot be validated by anyone. What do you check first?',a:'The Credit and Risk services.'}]}),
+
+T(29,'ops','Active Position Manager (APM)','Real-time positions, P&L and Greeks','activity',12,{
+ summary:'What APM shows, how to read its status and how to filter it.',
+ overview:[
+  'Active Position Manager is a licensed module that shows positions, PnL and Greeks in real time, so the front and middle office see the effect of a new trade without waiting for end of day.',
+  'Pages can be filtered by instrument, status, dates, counterparty, BU, commodity and portfolio, and viewed by day, month, hourly or half-hourly. A green tick means the page is online; a warning symbol means it is out of date.'],
+ ideas:[['Green tick','Online and current.'],['Post-EOD','APM batch runs are part of post-end-of-day work.']],
+ example:{title:'Limit check',body:['A trader books 6,000 units and APM shows the new position within a minute. The limit is 7,000, so trading continues.']},
+ checks:[{q:'APM shows no positions. What do you check?',a:'Whether the APM service is online in Service Manager.'}]}),
+
+T(30,'ops','Report Builder','Point-and-click report design, data sources, parameters, output','file-bar-chart',16,{
+ summary:'Building reports in Report Builder: data sources, fields, joins, parameters and output.',
+ overview:[
+  'Report Builder is a separately licensed point-and-click report tool, opened from Launch > Available Services > Report Builder Designer. It has Data Selection, Reporting and Advanced tabs plus an output panel.',
+  'It reads core tables, saved queries, plugins, custom SQL stored in Endur, other reports, CSV files, simulation results and credit and back-office documents. Output can go to the screen, CSV, a database table, a plugin, Crystal Reports, Excel, HTML or PDF.'],
+ ideas:[
+  ['Data Selection','Drag tables in, pick fields, sort, aggregate (SUM, AVERAGE, COUNT), rename.'],
+  ['Joins','Alias, join and extra conditions on the Advanced tab.'],
+  ['Parameters','Date, text, pick list, multi-select, numeric, boolean.'],
+  ['Expressions','now(), format_dt(), start_of_month(), iif().'],
+  ['Scheduling','The Report Builder service must be online.'],
+  ['Migration','Move reports between environments with CMM.']],
+ checks:[{q:'What must be online for scheduled Report Builder reports?',a:'The Report Builder service.'}]}),
+
+/* ===================== PROCESSES ===================== */
+T(31,'risk','Simulations & Valuation','Running sims, APIs, batch sims, UDSR','cpu',20,{
+ summary:'Running simulations by hand and in batch, reading PnL Detail, realised and unrealised value, and simulation scripts.',
+ overview:[
+  'A simulation calculates PnL, MTM and VaR for a deal, many deals or whole portfolios on a date. Open the deal and click the $ icon or use File > Reval, pick a template such as PNL Detail or MTM, and click Run.',
+  'Results show scenario, result type, legs (param sequence), periods (profile sequence), settlement type, volume, price, and realised and unrealised values. Realised value uses known historical prices; unrealised uses universal or closing forward prices. Fixed rows are brown and unfixed rows grey.',
+  'End of day runs batch simulations and saves results with their run type (EOD or IntraDay). Saved runs appear in Process Simulation Viewer.'],
+ tip:'Each batch simulation query must cover a different portfolio, because results are saved by date, sim type and portfolio.',
+ flow:['Create sim def table.','Add the simulation.','Add a scenario.','Add a result to the scenario.','Create the reval table.','Set the run type.','Run reval by ParamFixed.','Get tran results and gen results.'],
+ snippet:{lang:'AVS',code:`tDef  = SIM_CreateSimDefTable();
+SIM_AddSimulation(tDef, "MySim");
+SIM_AddScenario(tDef, "MySim", "Base", iCCY, BMO);
+SIM_AddResultToScenario(tDef, "MySim", "Base", PV_RESULT);
+tReval = SIM_CreateRevalTable();
+TABLE_SetIntN(tReval, "RUNTYPE", 1, INTRA_DAY_SIM_TYPE);
+tRes  = SIM_RunRevalByParamFixed(tReval);
+tTran = RESULT_GetTranResults(tRes);
+tGen  = RESULT_GetGenResults(tRes);`},
+ system:[['sim_def, sim_header, SIM_BLOB','Definitions, run details and saved results.'],['Reporting > MS Excel','Export the full simulation output.']],
+ example:{title:'Realised and unrealised in March',body:['1,000 units a day; business date 27 March. Days 1–27 are realised at fixed prices. Days 28–31 use the universal price 0.6407: 4 × 1,000 × 0.6407 = 2,562.80 unrealised.']},
+ checks:[{q:'Fixed resets are shown in which colour?',a:'Brown.'}]}),
+
+T(32,'risk','Valuation & Risk Measures','Cashflow, PV, MTM, P&L, delta, Greeks, VaR, exposure','bar-chart-3',18,{
+ summary:'Cash flow, present value, MTM, PnL, delta and the other Greeks, VaR and exposure.',
+ overview:[
+  'Present value is a future amount times its discount factor. MTM is the present value of an open position on current curves. Daily PnL compares today’s value with yesterday’s plus settled cash; PnL explain splits the change into market moves, new and amended deals, realised cash, FX and fees.',
+  'Delta is estimated by bump and revalue: [V(P + h) − V(P)] ÷ h. Gamma is the change in delta, vega sensitivity to volatility, theta to time and rho to interest rates.',
+  'VaR is a loss threshold at a confidence level, not the largest possible loss. Credit exposure is what would be lost if a counterparty defaulted today.'],
+ ideas:[
+  ['Contract size','Quantity of the underlying; drives exposure, valuation and settlement.'],
+  ['Discounting','Position reports can differ if one discounts and another does not; agree a source of truth.'],
+  ['Unit delta','Delta per defined unit of the underlying; check scaling.']],
+ example:{title:'Option PV',body:['Call payoff 2.50 per unit, size 1,000, discount factor 0.975922: PV = 2,500 × 0.975922 = 2,439.81. At EUR→USD 1.08 that is 2,635.00 USD.']},
+ checks:[{q:'How is delta usually estimated?',a:'Bump and revalue.'}]}),
+
+T(33,'risk','End of Day (EOD)','Purpose, workflow, pre-checks, prices, fixing, batch sims, issues','sunset',22,{
+ summary:'Why EOD runs, its sequence, pre-checks, price upload, fixing, batch simulation, reporting, date roll and common issues.',
+ overview:[
+  'End of day takes a snapshot of the trading environment at close: prices, fixings, valuations and reports, then prepares the system for the next business day. It follows the client’s business date and is run by Service Manager workflows.',
+  'Prices may come from 20 to 50+ sources. Tasks pull them, check the structure, convert to Endur’s import format (commonly .imp) and store them on indexes and grid points. Previous-day prices may be used only for non-critical curves.',
+  'Instrument fixing makes settlement prices known. Batch simulations calculate PnL, risk, delta, MTM and accounting data. The date roll must finish before next-day trading and within the client SLA.'],
+ tip:'Each step must succeed before the next unless it is set to continue on failure.',
+ flow:['Pre-EOD checks: servers, dates, clusters and engines, prices and FX, notify users and freeze deal entry.','Price upload.','Instrument fixing.','Missing reset check.','Batch simulation.','Reporting.','Date roll.','Post-EOD: data warehouse, regulatory reports, accounting, APM, maturation, cascading.','Completion email.'],
+ ideas:[
+  ['Price issues','File format changed, file missing, authentication changed, task server offline.'],
+  ['Missing Reset Report','Missing prices, index mismatch, technical issues, user errors.'],
+  ['Deal exclusion','Exclude unfixable deals by query, then remove the exclusion and tell the business.'],
+  ['Cascading','Yearly → quarterly → monthly → weekly contracts.']],
+ checks:[{q:'Put in order: date roll, price upload, batch simulation, fixing.',a:'Price upload, fixing, batch simulation, date roll.'}]}),
+
+T(34,'risk','Troubleshooting & Performance','Symptom checklist, debugging approach, memory and SQL performance','wrench',16,{
+ summary:'What to check for common symptoms, a step-by-step debugging approach, and memory and SQL performance.',
+ overview:[
+  'Most problems trace to a small set of causes. Start from the symptom, check the likely causes in order, and reproduce with one known deal in a non-production environment.'],
+ table:{cap:'Symptom and checks',head:['Symptom','Check'],rows:[
+  ['Trade fails validation','Instrument setup, required fields, party/portfolio, index, units, dates, agreement, ops service message, credit/risk service'],
+  ['Floating leg has no value','Index, reset schedule, prices, reset status, curve mapping'],
+  ['MTM zero or unexpected','Status, profile periods, curve mapping, valuation date, dataset, FX, discount curve'],
+  ['Batch sim returns no trades','Saved query, portfolio, Validated status, filters, reval type'],
+  ['Ops service did not trigger','Online flag, authorised, sequence, criteria, deployment'],
+  ['Valid trade rejected by ops service','Leg mapping, profile sort order, date format, reading DB instead of in-memory tran'],
+  ['Slow AVS/JVS','SQL in loops, tables created in loops, unbounded results, missing destroy']]},
+ flow:['Reproduce with one known deal in non-production.','Capture tran_num, ins_num, business date, instrument, param_seq_num.','Separate business-rule failures from technical exceptions.','Log key decision values, not sensitive data.','Compare database rows with what the screen shows.','Change one thing at a time and rerun.','Record expected vs actual and add a regression test.'],
+ ideas:[['Load once','Load data outside loops and reuse it.'],['Select less','Only needed columns, restrictive filters.'],['Stored procedures','Use approved ones for heavy work.'],['Clean up','Destroy temporary tables and clear query results.']],
+ checks:[{q:'A batch script runs one SQL per deal. What is the first fix?',a:'Replace it with one bulk query loaded before the loop.'}]}),
+
+/* ===================== DATA & SCRIPTING ===================== */
+T(35,'data','How Trades Are Stored (Data Model)','Transaction vs instrument tables, instrument classes, pointers','database',16,{
+ summary:'Transaction and instrument tables, instrument classes, telling exchange from OTC, and transaction pointers.',
+ overview:[
+  'Trades are classified as instrument, toolset and instrument class. Transaction tables (ab_tran, ab_tran_event) use tran_num and hold high-level trade data and events. Instrument tables (header, ins_parameter, reset, profile, physcash) use ins_num and hold the deal structure.',
+  'Unique instruments belong to one trade, for example an OTC interest rate swap. Shared instruments are holding (master) instruments that must exist before trades are booked against them; tran_type separates Holding from Trading rows. Perpetual instruments are like shared ones but have no start or end, for example FX cash.',
+  'A TRANSACTION pointer points to a transaction loaded in memory, with its instrument. Functions using it start with TRAN_, except Retrieve_Tran, Retrieve_Original_Tran and the TRANF_ functions.'],
+ ideas:[
+  ['Exchange vs OTC','ins_class Shared = exchange, Unique = OTC; filter tran_type = Trading.'],
+  ['TRAN_InsertByStatus','Insert or change transactions in the database.'],
+  ['TRAN_Destroy','Free memory; check TRAN_IsNull first.'],
+  ['Premium / broker fee','physcash / ab_tran_provisional.'],
+  ['Simulations','SIM_BLOB.']],
+ checks:[{q:'How do you tell exchange from OTC in ab_tran?',a:'ins_class Shared = exchange, Unique = OTC, with tran_type = Trading.'}]}),
+
+T(36,'data','Database Tables Reference','Important tables and their contents','table',14,{
+ summary:'The main Endur tables and what each one holds.',
+ overview:['These are the tables you will query most often. Names can vary by version, so confirm them in the Ad-hoc Query Viewer (Ctrl+F9).'],
+ table:{cap:'Important tables',head:['Table','Holds'],rows:[
+  ['ab_tran','Transaction header'],['ab_tran_event','All events on the trade'],['ab_tran_info / tran_info_types','Tran Info values / definitions'],
+  ['ab_tran_provisional','Broker fees per tran_num'],['parameter (view of ins_parameter)','Leg data'],['profile','Payment periods per leg'],
+  ['reset','Reset and RFIS dates, values'],['physcash','Cash flows of both legs, premiums'],['header','Instrument header'],
+  ['ins_option','Option data'],['misc_ins','Shared instruments such as bonds and futures'],
+  ['comm_phys_header / detail / comm_schedule_detail','Physical deals and schedules'],
+  ['personnel / groups / user_to_group','Users, security groups, membership'],
+  ['party / party_info / party_function / party_group','Parties and their attributes'],['portfolio','Portfolios'],
+  ['configuration','System dates'],['trans_status','Status names'],['query_result','Saved query output'],['SIM_BLOB','Saved simulation results']]},
+ checks:[{q:'Where are broker fees stored?',a:'ab_tran_provisional.'}]}),
+
+T(37,'data','SQL for Endur','SELECT, joins, GROUP BY/HAVING, NULLs, inspection queries, safety','code-2',18,{
+ summary:'The SQL you need for Endur: SELECT, joins, grouping, NULLs, useful inspection queries and safety rules.',
+ overview:[
+  'Most Endur investigation is read-only SQL against ab_tran and the instrument tables. Join on ins_num to reach legs and periods, and limit joins to what the question needs, because legs, periods and resets multiply rows.',
+  'WHERE filters rows before grouping; HAVING filters groups after. Use IS NULL, never = NULL. A full outer join returns the union of left and right joins, useful when either side may be missing.'],
+ tip:'Use read-only SQL, never update core Endur tables directly, filter current_flag = 1 and avoid SELECT * in production code.',
+ snippet:{lang:'SQL',code:`-- deals per status, one query instead of a loop
+SELECT ts.name, COUNT(*) AS deals
+FROM   ab_tran a
+JOIN   trans_status ts ON ts.trans_status_id = a.tran_status
+WHERE  a.current_flag = 1
+GROUP  BY ts.name
+HAVING COUNT(*) > 100;`},
+ ideas:[['Stored procedures','Names start with USER_; grant execute to the Endur DB user.'],['Option deals','Start from ins_option.'],['Open deals','Validated with a payment date on or after the business date.']],
+ checks:[{q:'What does HAVING filter?',a:'Groups after aggregation.'}]}),
+
+T(38,'data','AVS Scripting','Script types, data passing, APIs, examples','terminal',18,{
+ summary:'AVS script types, passing data with argt and returnt, useful functions and optimisation.',
+ overview:[
+  'AVS is Endur’s older C-like scripting language. A task can have four scripts: parameter (fills argt), main (does the work), page viewer (sets subscriptions and starts Page Viewer) and output (passes data out in returnt, for example to Crystal Reports).',
+  'Data moves through tables. Create them with TABLE_New, fill them with SQL or the API, and always destroy them. Use TABLE_StartMemoryWatch and TABLE_StopMemoryWatch in debug mode to find tables never destroyed.'],
+ table:{cap:'Useful functions',head:['Function','Purpose'],rows:[
+  ['TABLE_ExecISql','Run SQL into a table'],['TABLE_LoadFromDbWithSQL','Load with what/from/where'],['DBASE_RunProc','Run a stored procedure'],
+  ['TABLE_InputFromCSVFile','Load a CSV'],['TABLE_PrintTableDumpToFile','Write a table to CSV'],['INDEX_LoadAllGpts','Load grid points'],
+  ['TABLE_Select','Copy rows with auto columns; slower, avoid in loops'],['TABLE_QueryInsert','Must be followed by QUERY_Clear']]},
+ ideas:[['Retrieve_Tran / Retrieve_Original_Tran','Copy of the deal / the actual deal in a pre-process.'],['TRANF_GetField / SetField','Read or set deal fields.'],['Never','Use EXIT_Terminate in ops scripts.']],
+ checks:[{q:'Data from the parameter script travels to the main script in…',a:'argt.'}]}),
+
+T(39,'data','ConneX Framework','XML integration services','plug',12,{
+ summary:'ConneX components, how XML service methods are invoked, method classes and the scripts in a ConneX job.',
+ overview:[
+  'ConneX is made of ConneX servers, engines and host managers that service XML requests. If an engine or server fails, work fails over to another. Engines and servers can be added on the fly.',
+  'An XML document is sent over the TIBCO Rendezvous bus naming the method and arguments. Requests with a return address receive the response or error details. Failed messages go to the Message Hospital for rework.'],
+ table:{cap:'Scripts in a ConneX job',head:['Script','Role'],rows:[
+  ['Validation','Validates the XML request against the schema'],['Pre-process','Maps third-party data to Endur, adds defaults'],
+  ['Method','Does the extraction, insertion or change'],['Post-process','Maps Endur data to the third-party format'],['Exception','Runs on failure with Message Hospital details']]},
+ ideas:[['Trading methods','tradeProcess, tradeRetrieve, tradeQuickCreditCheck.'],['Pricing','curveRetrieve, curveProcess.'],['Data sync','pushTrade, pushCurve, pushParty.']],
+ checks:[{q:'ConneX messages travel over…',a:'TIBCO Rendezvous.'}]}),
+
+/* ===================== JAVA PROGRAMMING ===================== */
+T(40,'tech','Java Basics – How Java Runs','JDK, JVM, first program, variables, types, operators','coffee',16,{
+ summary:'How Java code is compiled and run, the first program, variables, primitive types and operators.',
+ overview:[
+  'Java source (.java) is compiled by javac into platform-independent bytecode (.class), which the JVM runs. The JDK contains the tools to develop and compile; the JRE is the runtime.',
+  'Java is case-sensitive, most statements end with a semicolon, braces define blocks, and a public top-level class must be in a file with the same name. For Endur work, use the JDK version and OpenJVS libraries your project approves.'],
+ snippet:{lang:'Java',code:`public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java");
+    }
+}
+// javac Hello.java  ->  java Hello`},
+ table:{cap:'Primitive types',head:['Type','Example','Use'],rows:[
+  ['int','int tranNum = 12345;','Whole numbers, ids'],['long','long id = 123456789L;','Large whole numbers'],
+  ['double','double mtm = 12345.67;','Decimals'],['boolean','boolean valid = true;','true / false'],['char','char grade = \'A\';','One character']]},
+ ideas:[['String','A class, not a primitive.'],['BigDecimal','Often used for money to avoid rounding.'],['= vs ==','Assign vs compare; use equals() for String content.'],['Casting','Widening is automatic; narrowing needs (int).']],
+ checks:[{q:'What runs Java bytecode?',a:'The JVM.'}]}),
+
+T(41,'tech','Conditions, Loops & Methods','if/else, switch, for/while, break/continue, methods','list-ordered',14,{
+ summary:'if/else, switch, for and while loops, break and continue, and writing methods.',
+ overview:[
+  'if/else picks a path by condition; switch picks by value and falls through without break. for loops have a start, a condition and an update; while loops run while a condition is true. break leaves a loop; continue skips to the next iteration.',
+  'A method is a named block of code in a class with an access modifier, return type, name and parameters. Splitting Endur code into small methods, such as one for scope, one for leg structure and one for payment dates, makes it easier to test and fix.'],
+ snippet:{lang:'Java · OpenJVS',code:`// OpenJVS tables are 1-based
+for (int row = 1; row <= table.getNumRows(); row++) {
+    int paymentDate = table.getInt("pymt_date", row);
+    if (paymentDate <= 0) {
+        // handle a missing date
+    }
+}`},
+ checks:[{q:'What happens in a switch without break?',a:'Execution falls through to the next case.'}]}),
+
+T(42,'tech','Classes, Objects & OOP','Constructors, this, 4 pillars, inheritance, overloading vs overriding, modifiers, keywords','box',16,{
+ summary:'Classes and objects, constructors, the four OOP principles, overloading and overriding, packages and modifiers.',
+ overview:[
+  'A class is a blueprint; an object is an instance created with new. A constructor has the class name and no return type; this refers to the current object.',
+  'The four principles are encapsulation (private fields, public methods), inheritance (a plugin extends a framework base class), polymorphism (overridden methods called through a parent type) and abstraction (expose what, hide how).'],
+ table:{cap:'Overloading vs overriding',head:['Overloading','Overriding'],rows:[
+  ['Same name, different parameters','Same signature, new implementation'],['Usually in one class','Needs inheritance or an interface'],['Resolved at compile time','Resolved at runtime']]},
+ ideas:[['@Override','Makes the compiler check the method really overrides.'],['static final','A constant.'],['Composition','Trade has Legs; parts die with the container.'],['Aggregation','Portfolio has Trades; parts live on.']],
+ checks:[{q:'Does a constructor have a return type?',a:'No, not even void.'}]}),
+
+T(43,'tech','Strings, Collections & Exceptions','String methods, arrays, List/Set/Map, try/catch/finally, checked vs unchecked','braces',14,{
+ summary:'String methods, arrays, List, Set and Map, and exception handling with try, catch and finally.',
+ overview:[
+  'Strings are immutable. Compare content with equals() or equalsIgnoreCase(), and put the constant first ("MY-LE".equals(value)) to avoid a NullPointerException.',
+  'Java arrays and Lists are 0-based; OpenJVS Tables are 1-based. List keeps order and duplicates, Set keeps unique values, Map holds key-value pairs.',
+  'try holds code that may fail, catch handles it, finally always runs. Checked exceptions must be caught or declared; OpenJVS methods usually declare OException.'],
+ snippet:{lang:'Java · OpenJVS',code:`Table t = Table.tableNew("profile");
+try {
+    // populate and inspect t
+} finally {
+    t.destroy();   // always release, even when validation fails
+}`},
+ checks:[{q:'Are OpenJVS Table rows 0-based or 1-based?',a:'1-based.'}]}),
+
+T(44,'tech','Logging, Coding Practice & Debugging','SLF4J, log levels, good practices, debugging checklist','bug',14,{
+ summary:'SLF4J logging, log levels, good coding practices and a debugging checklist.',
+ overview:[
+  'SLF4J is a common logging API; the backend is configured separately. Use {} placeholders rather than string concatenation, and include tran_num, ins_num, instrument and service name. Never log passwords.',
+  'Logging an error does not fail an operation service; use OpService.serviceFail or OPS_Service_Fail.'],
+ table:{cap:'Log levels',head:['Level','Use'],rows:[['TRACE','Very detailed flow'],['DEBUG','Row-level detail'],['INFO','Key milestones'],['WARN','Unexpected but recoverable'],['ERROR','Failure needing attention']]},
+ flow:['Read the full error and find the first stack-trace line in your code.','Note tran_num, instrument, legal entity and operation.','Check nulls and row counts before reading fields.','Check field names, enums and API signatures for your version.','Run the SQL on its own.','Review logs before and after the failure.','Reproduce with one deal in non-production.'],
+ ideas:[['Names','validatePaymentProfiles, not check1.'],['Constants','Or user tables, not magic numbers.'],['Never','Catch Exception and ignore it.']],
+ checks:[{q:'Does LOGGER.error fail an ops service?',a:'No.'}]}),
+
+T(45,'tech','OOP & C vs Java','Quick comparison of paradigms','git-compare',8,{
+ summary:'OOP concepts in one place, and how C (and AVS) differ from Java (and JVS).',
+ overview:['AVS is C-like: procedural, with manual table destroy. JVS is Java, but you still destroy Endur tables explicitly because they live in Endur memory.'],
+ table:{cap:'C vs Java',head:['Aspect','C','Java'],rows:[
+  ['Paradigm','Procedural','Object-oriented'],['Memory','Manual','Garbage collection'],['Platform','Platform-dependent','JVM, platform-independent'],
+  ['Errors','Error codes','Exceptions'],['Pointers','Yes','No']]},
+ checks:[{q:'Why destroy Endur tables in Java?',a:'They live in Endur memory, not only the JVM.'}]}),
+
+T(46,'tech','JVS (Java Visual Script)','Where JVS fits; AVS → JVS mapping','file-code',12,{
+ summary:'Where JVS fits, how AVS functions map to JVS, the basic script structure and deployment.',
+ overview:[
+  'JVS is the Java API (com.olf.openjvs) that mirrors AVS functions as Java classes. It is used for reports, templates, EOD logic, validations, ops services and integrations. argt is obtained with getArgumentsTable(), filled in the parameter plugin and passed to the main plugin.',
+  'Deploy through Admin Manager > Plugin Editor or Plugin Bulk Import/Export, attach to a task, ops service rule or report, and migrate with CMM. OpenComponents (com.olf.openrisk, com.olf.embedded) is the newer object-oriented API.'],
+ table:{cap:'AVS → JVS',head:['AVS','JVS'],rows:[
+  ['TABLE_New()','Table.tableNew()'],['TABLE_ExecISql(t, sql)','DBaseTable.execISql(t, sql)'],['TABLE_GetInt(t,"c",r)','t.getInt("c", r)'],
+  ['TABLE_GetNumRows(t)','t.getNumRows()'],['TABLE_Destroy(t)','t.destroy()'],['print()','OConsole.oprint()'],
+  ['OPS_Service_Fail','OpService.serviceFail(msg, 0)'],['EXIT_Fail()','Util.exitFail()']]},
+ checks:[{q:'What is the JVS equivalent of TABLE_Destroy?',a:'t.destroy().'}]}),
+
+T(47,'tech','OpenJVS Plugin Development','Objects, Table lifecycle, plugin structure, AVS vs Java','code-2',18,{
+ summary:'Common OpenJVS objects and methods, the table lifecycle, plugin structure and deployment steps.',
+ overview:[
+  'OpenJVS is the Java API layer (com.olf.openjvs, enums in com.olf.openjvs.enums). Available classes depend on your Endur version and any project framework around it.',
+  'Destroy tables your method created, never framework-owned ones such as argt. Use try/finally so cleanup runs on every path, and avoid creating tables inside loops.'],
+ table:{cap:'Common objects and methods',head:['Code','Meaning'],rows:[
+  ['Transaction.isNull(tran)','Null check'],['tran.getTranNum() / getInsNum()','Tran and instrument numbers'],
+  ['tran.getField(TRANF_FIELD.X.toInt(), side, name)','Read a deal field'],['t.select(src, "cols", "where")','Copy matching rows'],
+  ['t.copyTable() / cloneTable()','Structure and data / structure only'],['OpService.retrieveTran(i)','Deal in an ops service']]},
+ snippet:{lang:'Java · OpenJVS',code:`import com.olf.openjvs.*;
+
+public class ValidatedDeals implements IScript {
+    public void execute(IContainerContext context) throws OException {
+        Table argt = context.getArgumentsTable();   // framework-owned: do not destroy
+        Table t = Table.tableNew("deals");
+        try {
+            DBaseTable.execISql(t,
+                "SELECT deal_tracking_num FROM ab_tran " +
+                "WHERE tran_status = 3 AND current_flag = 1");
+            OConsole.oprint("Rows: " + t.getNumRows() + "\\n");
+        } finally {
+            t.destroy();
+        }
+    }
+}`},
+ flow:['Code review and approved build against the project JDK and OpenJVS.','Import via Plugin Editor or Plugin Bulk Import.','Attach to a task, ops service rule or report.','Test positive and negative cases in a lower environment.','Business sign-off, migrate with CMM, prepare rollback.'],
+ checks:[{q:'Should you destroy argt?',a:'No, the framework owns it.'}]}),
+
+T(48,'tech','Worked Example: Swap Pre-Process Validation','A full pre-process plugin from rule to test cases','check-circle-2',20,{
+ summary:'A complete pre-process plugin that checks swap structure and payment dates, with its test cases.',
+ overview:[
+  'Rule: for in-scope swap instruments and internal legal entities, a swap must have exactly two legs, both floating, with the same number of payment periods and matching payment dates.',
+  'The plugin reads the deal from memory, returns quietly if it is out of scope, checks leg count and fixed or floating on each leg, then compares payment dates period by period. On failure it calls OpService.serviceFail with a clear message.'],
+ tip:'Remember it as SCOPE → STRUCTURE → SCHEDULE → CONTROL → CLEANUP.',
+ snippet:{lang:'Java · OpenJVS',code:`public class ExamplePrePlugin extends TradingPrePlugin {
+    @Override
+    protected OpServiceExpectedAction getExpectedAction() {
+        return OpServiceExpectedAction.MODIFY_TRAN;
+    }
+    @Override
+    protected void preProcess(PreProcessDealInfo dealInfo) throws OException {
+        Transaction tran = dealInfo.getTransaction();
+        if (Transaction.isNull(tran) != 0) {
+            OpService.serviceFail("Transaction unavailable", 0);
+            return;
+        }
+        // 1. scope  2. structure  3. schedule  4. fail with a clear message
+    }
+}`},
+ table:{cap:'Test cases',head:['Scenario','Expected'],rows:[
+  ['In scope, two float legs, aligned dates','Pass'],['Other LE or instrument','Skipped'],['One or three legs','Fail – leg count'],
+  ['One fixed leg','Fail – float check'],['Different number of periods','Fail – count'],['One payment date shifted','Fail – date'],
+  ['Null transaction or technical error','Fail safely, logged']]},
+ checks:[{q:'Why read the deal from memory in a pre-process?',a:'It is not saved yet, so the database holds nothing or the old version.'}]})
+];
+
+const TERMS = [
+ ['ETRM / CTRM','Energy / Commodity Trading and Risk Management system.','m01'],
+ ['API gravity','141.5 / specific gravity − 131.5. Above 31 is light crude.','m02'],
+ ['Sweet / sour','Low / higher sulphur crude.','m02'],
+ ['Brent','North Sea crude; the most widely used benchmark.','m02'],
+ ['WTI','US light sweet crude benchmark.','m02'],
+ ['Crack spread','Value of refined products minus cost of crude.','m02'],
+ ['Spark spread','Power price minus gas cost × heat rate.','m02'],
+ ['OPEC+','OPEC plus allied producers such as Russia.','m02'],
+ ['Upstream / midstream / downstream','Production; transport and storage; refined product distribution.','m03'],
+ ['Incoterms','Delivery terms such as EXW, FOB, CFR, CIF, DES/DAP.','m03'],
+ ['Bill of Lading','Legal proof of ownership of shipped goods.','m03'],
+ ['Demurrage','Penalty for loading or unloading delays.','m03'],
+ ['Time charter','Ship hired for a period.','m03'],
+ ['Voyage charter','Ship hired for one journey.','m03'],
+ ['LNG','Gas cooled to −162°C, about 600× smaller in volume.','m04'],
+ ['FSRU','Floating Storage Regasification Unit.','m04'],
+ ['BOG / MABO','Boil-off gas / maximum allowed boil-off.','m04'],
+ ['Take-or-pay','Buyer takes the minimum volume or pays.','m04'],
+ ['ACQ / MCQ / DCQ','Annual, monthly and daily contract quantity.','m04'],
+ ['ADP','Annual Delivery Program with 90-day visibility.','m04'],
+ ['Base / peak load','Continuous 24×7 demand / short spikes.','m05'],
+ ['TSO / DSO','Transmission / Distribution System Operator.','m05'],
+ ['MCP','Market Clearing Price from the day-ahead market.','m05'],
+ ['PPA','Long-term Power Purchase Agreement.','m05'],
+ ['Hedging','Equal quantity, opposite direction in another market.','m06'],
+ ['Arbitrage','Riskless profit from price differences.','m06'],
+ ['VaR','Value at Risk: parametric, historical or Monte Carlo.','m07'],
+ ['Stress testing','Portfolio behaviour in extreme conditions.','m07'],
+ ['Forward','OTC customised contract settled later.','m08'],
+ ['Future','Standardised exchange contract with margin and daily MTM.','m08'],
+ ['Margin call','When the balance falls below maintenance margin.','m08'],
+ ['Basis','Futures price minus spot price.','m08'],
+ ['Call / put','Right to buy / right to sell.','m08'],
+ ['IRS','Interest rate swap: fixed against floating, net paid.','m08'],
+ ['CDS','Credit default swap: insurance against a bond default.','m08'],
+ ['Cap-and-trade','Regulator caps emissions; firms trade allowances.','m09'],
+ ['Carbon certificate','Tradable right to emit a set amount of CO₂e.','m09'],
+ ['Findur','Financial markets product: rates, FX, bonds, loans.','m10'],
+ ['Manager','A task-focused Endur desktop application.','m10'],
+ ['Olisten','Console for information and errors; Ctrl+F8 traces.','m16'],
+ ['SCRENG','Script engine process; each run is a job.','m16'],
+ ['Position','A deal broken down by delivery date and attributes.','m11'],
+ ['Universal prices','Current intraday dataset; only one exists.','m11'],
+ ['Closing prices','Official end-of-day prices for a date.','m11'],
+ ['Historical prices','Past closes used as official fixings.','m11'],
+ ['Pending','Created, not validated, no events.','m12'],
+ ['Validated','Active status; events are created.','m12'],
+ ['Amended New','New version waiting for validation.','m12'],
+ ['Matured','All events complete; out of simulations and accounting.','m12'],
+ ['ComSwap','Commodity swap: fixed leg against floating leg.','m13'],
+ ['Basis swap','Floating against floating.','m13'],
+ ['proj_idx','Projection index for future cash flows.','m14'],
+ ['disc_idx','Discount index for present value.','m14'],
+ ['deal_leg','param_seq_num of parameter.','m15'],
+ ['deal_pdc','profile_seq_num of profile.','m15'],
+ ['RFIS date','Date the reset price is taken from.','m15'],
+ ['Instrument fixing','Applying historical prices to unknown resets.','m15'],
+ ['Re-fixing','Unfix first, then fix again.','m15'],
+ ['configuration table','Holds trading, business and processing dates.','m16'],
+ ['Toolset','Group of instrument types with shared conventions.','m17'],
+ ['Unique / Shared / Perpetual','Instrument classes: one OTC deal; holding for many; no maturity.','m17'],
+ ['Template','Pre-filled deal entry screen; tran status 15.','m17'],
+ ['Clear-to-Trans','Clone a deal into a new one.','m17'],
+ ['Trade Blotter','Spreadsheet-like screen for bulk deal entry.','m17'],
+ ['Offset trade','Created automatically for internal trades.','m17'],
+ ['C-Motion / G-Motion','Scheduling for oil and other commodities / gas.','m18'],
+ ['Nomination','Volume assigned to a delivery; has a Delivery ID.','m18'],
+ ['Parcel','Dated part of a deal’s volume.','m18'],
+ ['COMM-TRANSIT','Transport deal created with a nomination.','m18'],
+ ['COMM-STORAGE','Storage during transit or before delivery.','m18'],
+ ['Actualized','Final nomination status; locks actual volume.','m18'],
+ ['BAV','Best Available Volume in gas scheduling.','m18'],
+ ['Index','Market Manager object holding prices, rates or vols.','m19'],
+ ['Grid point','A tenor on a curve such as 0d, 1M or LOM.','m19'],
+ ['Composite index','Formula of other indexes.','m19'],
+ ['Child index','Copy of a parent that inherits its risk.','m19'],
+ ['Official / custom index','O for validation and EOD; C for pricing and sims.','m19'],
+ ['Party group','Top of the corporate structure.','m20'],
+ ['Legal entity','Company recognised by law; holds agreements.','m20'],
+ ['Business unit','Desk or office; holds settlement instructions.','m20'],
+ ['Settlement instruction','Bank and payment details per BU and currency.','m20'],
+ ['Nostro / Vostro','Our account at another bank / their account with us.','m20'],
+ ['Security group','Set of privileges assigned to users.','m21'],
+ ['User table','Custom table named user_<name>.','m21'],
+ ['UDW','User Data Worksheet over user tables.','m21'],
+ ['Valuation pool','Pricing link for pipeline, zone and location.','m21'],
+ ['Tran Info','Custom deal fields in ab_tran_info.','m22'],
+ ['Date sequence','Formula-driven set of dates.','m22'],
+ ['Credit line','Counterparty limit checked at deal entry.','m23'],
+ ['Batch Validation','Validating many deals at once.','m24'],
+ ['RTP / TPM','Real Time Position / Trade Process Management.','m24'],
+ ['Pre-process service','Runs before commit and can block the change.','m25'],
+ ['Post-process service','Runs after commit.','m25'],
+ ['Netting','One net payment instead of many.','m26'],
+ ['PPA','Prior Period Adjustment.','m26'],
+ ['Event definition','Value, criteria, posting method, designation.','m27'],
+ ['Event Explode','Accounting run for a process group and date.','m27'],
+ ['Incremental posting','Posts only the change from the previous value.','m27'],
+ ['ConneX','XML integration framework over TIBCO Rendezvous.','m39'],
+ ['Grid','Several engines per server, licensed.','m28'],
+ ['Workflow','Ordered jobs run by Service Manager.','m28'],
+ ['APM','Active Position Manager: real-time positions and PnL.','m29'],
+ ['Report Builder','Point-and-click report designer.','m30'],
+ ['UDSR','User-defined simulation result.','m31'],
+ ['SIM_BLOB','Saved simulation results.','m31'],
+ ['Realised / unrealised','Known prices / forward prices.','m31'],
+ ['MTM','Present value of an open position.','m32'],
+ ['Delta','Value change per unit price change.','m32'],
+ ['Missing Reset Report','Resets that failed to fix at EOD.','m33'],
+ ['Date roll','Move system dates to the next business day.','m33'],
+ ['Cascading','Yearly → quarterly → monthly → weekly contracts.','m33'],
+ ['tran_num / ins_num','Keys for transaction / instrument tables.','m35'],
+ ['TRANSACTION pointer','A deal loaded in memory with its instrument.','m35'],
+ ['ab_tran_provisional','Broker fees per tran_num.','m36'],
+ ['physcash','Cash flows of both legs and premiums.','m36'],
+ ['query_result','Saved query output keyed by unique_id.','m36'],
+ ['argt / returnt','Data into the main script / out of the engine.','m38'],
+ ['Message Hospital','Store of failed ConneX messages for rework.','m39'],
+ ['JVM / JDK','Runs bytecode / tools to compile Java.','m40'],
+ ['OpenJVS','Endur’s Java API, com.olf.openjvs.','m46'],
+ ['OpenComponents','Newer object-oriented API.','m46'],
+ ['SLF4J','Logging API with {} placeholders.','m44'],
+ ['CMM','Configuration Migration Manager.','m47']
+].map(([t,d,item],i)=>({id:'g'+i,term:t,def:d,item}));
+
+const QUIZ = [
+ ['deal_leg corresponds to…',['profile_seq_num','param_seq_num','ins_num','tran_num'],1,'m15'],
+ ['deal_pdc corresponds to…',['profile_seq_num','reset_seq_num','param_seq_num','event_num'],0,'m15'],
+ ['Which status makes a deal active and generates events?',['New','Pending','Validated','Amended New'],2,'m12'],
+ ['Which identifier never changes?',['Tran number','Deal number','Ins number','Event number'],1,'m12'],
+ ['Payment dates per leg and period are stored in…',['reset','physcash','profile','ab_tran_event'],2,'m36'],
+ ['Broker fees are stored in…',['physcash','ab_tran_provisional','party_info','header'],1,'m36'],
+ ['Exchange-traded deals have ins_class…',['Unique','Shared','Template','Perpetual'],1,'m35'],
+ ['Template tran_status is…',['3','5','15','21'],2,'m17'],
+ ['EOD simulations use…',['Universal','Closing','Personal','None'],1,'m16'],
+ ['Which dataset is used to fix resets?',['Universal','Closing','Historical','Personal'],2,'m19'],
+ ['A pre-process operation service…',['Runs after save','Can block the event','Only emails','Runs at EOD only'],1,'m25'],
+ ['To modify a deal inside a pre-process use…',['Retrieve_Tran','Retrieve_Original_Tran','TRAN_Retrieve','QUERY_Run'],1,'m25'],
+ ['Never use in ops scripts:',['TRANF_GetField','EXIT_Terminate','TABLE_New','OPS_Service_Fail'],1,'m38'],
+ ['TABLE_QueryInsert must be followed by…',['TABLE_Destroy','QUERY_Clear','EXIT_Fail','TRAN_Destroy'],1,'m38'],
+ ['Data from param to main script travels in…',['returnt','argt','SIM_BLOB','query_result'],1,'m38'],
+ ['Simulations are saved in…',['SIM_BLOB','sim_def','query_result','profile'],0,'m31'],
+ ['Ad-hoc Query Viewer shortcut?',['Ctrl+F8','Ctrl+F9','F12','Ctrl+F5'],1,'m10'],
+ ['Launch Available Services shortcut?',['F12','F5','Ctrl+L','F9'],0,'m10'],
+ ['Ctrl+F8 is used for…',['Debugging/tracing','Query viewer','Saving prices','Date roll'],0,'m16'],
+ ['Batch sim queries must each target a different…',['Trader','Portfolio','Currency','Index'],1,'m31'],
+ ['Fixed resets are shown in…',['Grey','Red','Brown','White'],2,'m15'],
+ ['Correct way to fix a wrong reset price?',['Overwrite','Unfix then fix','Delete deal','Date roll'],1,'m15'],
+ ['Newly created index status is…',['Validated','Amended New','New','Template'],1,'m19'],
+ ['A composite index is…',['Single market view','Formula of indexes','Copy of parent','Personal dataset'],1,'m19'],
+ ['Grouping several payments into one amount is…',['Fixing','Netting','Clearing','Hedging'],1,'m26'],
+ ['The Accruals process group covers…',['Paid invoices','Goods received but unpaid','MTM','Fees only'],1,'m27'],
+ ['Incremental posting Day 1 100, Day 2 110 posts…',['110','100','10','210'],2,'m27'],
+ ['Re-running accounting for a past date…',['Changes nothing','Deletes that and later entries then regenerates','Only adds entries','Locks the period'],1,'m27'],
+ ['Nomination final status is…',['Scheduled','Estimated','Actualized','Planned'],2,'m18'],
+ ['COMM-TRANSIT deals are created…',['Manually only','Automatically with a nomination','At EOD','By accounting'],1,'m18'],
+ ['APM green tick means…',['Offline','Online/real-time','Error','Archived'],1,'m29'],
+ ['Deal validation fails – first check…',['Mail service','Credit/Risk service','Report Builder','Grid'],1,'m28'],
+ ['ConneX messages travel over…',['FTP','TIBCO Rendezvous','Email','SOAP only'],1,'m39'],
+ ['A basis swap has…',['Fixed vs float','Float vs float','Fixed vs fixed','One leg'],1,'m13'],
+ ['Leverage with 10% margin…',['5×','10×','20×','1×'],1,'m08'],
+ ['Max loss for a long call…',['Unlimited','Premium','Strike','Zero'],1,'m08'],
+ ['API gravity > 31 means…',['Heavy','Medium','Light','Sour'],2,'m02'],
+ ['3:2:1 crack spread means 3 crude →',['2 gasoline + 1 distillate','3 gasoline','1 gasoline + 2 diesel','2 jet + 1 LPG'],0,'m02'],
+ ['LNG volume reduction is about…',['60×','600×','6×','6000×'],1,'m04'],
+ ['The DAM price result is the…',['MCP','VaR','PPA','DCQ'],0,'m05'],
+ ['FOB risk passes…',['At destination','When loaded','At seller site','After payment'],1,'m03'],
+ ['Settlement instructions belong to the…',['Party group','Legal entity','Business unit','Portfolio'],2,'m20'],
+ ['OpenJVS table rows start at…',['0','1','-1','2'],1,'m43'],
+ ['Does LOGGER.error fail an ops service?',['Yes','No'],1,'m44']
+].map(([q,o,a,item],i)=>({id:'q'+i,q,o,a,item}));
+
+const KEYWORDS = ['Brent','LNG','Incoterms','hedging','Validated','tran_num','profile','fixing','Trading Manager','nomination','grid point','settlement instruction','netting','EOD','OpenJVS','ConneX'];
+const ICONS = {"list":"<path d=\"M3 12h.01\"></path><path d=\"M3 18h.01\"></path><path d=\"M3 6h.01\"></path><path d=\"M8 12h13\"></path><path d=\"M8 18h13\"></path><path d=\"M8 6h13\"></path>","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path>","search":"<circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.3-4.3\"></path>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path>","x":"<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>","filter":"<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"></polygon>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"></path><path d=\"M2 12h20\"></path>","landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"></line><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"></line><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"></line><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"></line><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"></line><polygon points=\"12 2 20 7 4 7\"></polygon>","layers":"<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"></path><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"></path><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"></path>","workflow":"<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"></path><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"></rect>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"></path><path d=\"M3 12A9 3 0 0 0 21 12\"></path>","coffee":"<path d=\"M10 2v2\"></path><path d=\"M14 2v2\"></path><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"></path><path d=\"M6 2v2\"></path>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>","book-open":"<path d=\"M12 7v14\"></path><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"></path>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>","list-ordered":"<path d=\"M10 12h11\"></path><path d=\"M10 18h11\"></path><path d=\"M10 6h11\"></path><path d=\"M4 10h2\"></path><path d=\"M4 6h1v4\"></path><path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"></path>","server":"<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"></rect><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"></rect><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"></line><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"></line>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"></line><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"></line><path d=\"M16 10h.01\"></path><path d=\"M12 10h.01\"></path><path d=\"M8 10h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M8 18h.01\"></path>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle>","droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"></path>","ship":"<path d=\"M12 10.189V14\"></path><path d=\"M12 2v3\"></path><path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"></path><path d=\"M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76\"></path><path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"></path>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"></path>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path>","alert-triangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path>","repeat":"<path d=\"m17 2 4 4-4 4\"></path><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"></path><path d=\"m7 22-4-4 4-4\"></path><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"></path>","leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"></path><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"></path>","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path>","git-branch":"<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"></line><circle cx=\"18\" cy=\"6\" r=\"3\"></circle><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><path d=\"M18 9a9 9 0 0 1-9 9\"></path>","arrow-left-right":"<path d=\"M8 3 4 7l4 4\"></path><path d=\"M4 7h16\"></path><path d=\"m16 21 4-4-4-4\"></path><path d=\"M20 17H4\"></path>","cpu":"<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"></rect><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"></rect><path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path><path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path><path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path><path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"></path><path d=\"M15 18H9\"></path><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"></path><circle cx=\"17\" cy=\"18\" r=\"2\"></circle><circle cx=\"7\" cy=\"18\" r=\"2\"></circle>","line-chart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"m19 9-5 5-4-4-3 3\"></path>","building-2":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"></path><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"></path><path d=\"M10 6h4\"></path><path d=\"M10 10h4\"></path><path d=\"M10 14h4\"></path><path d=\"M10 18h4\"></path>","settings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path>","briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"></rect>","handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"></path><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"></path><path d=\"m21 3 1 11h-2\"></path><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"></path><path d=\"M3 4h8\"></path>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"></path>","file-bar-chart":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M8 18v-1\"></path><path d=\"M12 18v-6\"></path><path d=\"M16 18v-3\"></path>","bar-chart-3":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path>","sunset":"<path d=\"M12 10V2\"></path><path d=\"m4.93 10.93 1.41 1.41\"></path><path d=\"M2 18h2\"></path><path d=\"M20 18h2\"></path><path d=\"m19.07 10.93-1.41 1.41\"></path><path d=\"M22 22H2\"></path><path d=\"m16 6-4 4-4-4\"></path><path d=\"M16 18a4 4 0 0 0-8 0\"></path>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"></path>","table":"<path d=\"M12 3v18\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M3 15h18\"></path>","code-2":"<path d=\"m18 16 4-4-4-4\"></path><path d=\"m6 8-4 4 4 4\"></path><path d=\"m14.5 4-5 16\"></path>","terminal":"<polyline points=\"4 17 10 11 4 5\"></polyline><line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"></line>","plug":"<path d=\"M12 22v-5\"></path><path d=\"M9 8V2\"></path><path d=\"M15 8V2\"></path><path d=\"M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\"></path>","box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path>","braces":"<path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1\"></path><path d=\"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\"></path>","bug":"<path d=\"m8 2 1.88 1.88\"></path><path d=\"M14.12 3.88 16 2\"></path><path d=\"M9 7.13v-1a3.003 3.003 0 1 1 6 0v1\"></path><path d=\"M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6\"></path><path d=\"M12 20v-9\"></path><path d=\"M6.53 9C4.6 8.8 3 7.1 3 5\"></path><path d=\"M6 13H2\"></path><path d=\"M3 21c0-2.1 1.7-3.9 3.8-4\"></path><path d=\"M20.97 5c0 2.1-1.6 3.8-3.5 4\"></path><path d=\"M22 13h-4\"></path><path d=\"M17.2 17c2.1.1 3.8 1.9 3.8 4\"></path>","git-compare":"<circle cx=\"18\" cy=\"18\" r=\"3\"></circle><circle cx=\"6\" cy=\"6\" r=\"3\"></circle><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"></path><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"></path>","file-code":"<path d=\"M10 12.5 8 15l2 2.5\"></path><path d=\"m14 12.5 2 2.5-2 2.5\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"></path>","check-circle-2":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path>","arrow-right":"<path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path>","chevron-down":"<path d=\"m6 9 6 6 6-6\"></path>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>","check":"<path d=\"M20 6 9 17l-5-5\"></path>","arrow-left":"<path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"></path><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"></line>","book-marked":"<path d=\"M10 2v8l3-3 3 3V2\"></path><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"></path>","chevron-right":"<path d=\"m9 18 6-6-6-6\"></path>","bookmark":"<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"></path>"};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,fb='•',cls='')=>`<i data-lucide="${n}" class="ic ${cls}" aria-hidden="true">${fb}</i>`;
+const cat=id=>id==='all'?ALL:CATS.find(c=>c.id===id);
+const byId=id=>ITEMS.find(i=>i.id===id);
+const cv=id=>`--c:var(--c-${id});--cb:var(--cb-${id});--cs:var(--cs-${id})`;
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtMins=m=>m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`;
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
+const secsFor=it=>SECS.filter(s=>s.id==='overview'||s.id==='check'||(s.id==='ideas'&&(it.ideas||it.table))||(s.id==='flow'&&it.flow)||(s.id==='system'&&(it.system||it.snippet))||(s.id==='example'&&it.example));
+function icons(root){(root||document).querySelectorAll('i[data-lucide]').forEach(el=>{const d=ICONS[el.getAttribute('data-lucide')];if(!d)return;
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');
+ s.setAttribute('stroke-width','1.75');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');
+ s.setAttribute('class',('lucide '+(el.getAttribute('class')||'')).trim());s.innerHTML=d;el.replaceWith(s);});}
+
+/* ---------- state (localStorage if allowed, memory otherwise) ---------- */
+const KEY='endurTrack.v2';
+const fresh=()=>({v:2,done:[],last:null,day:{d:'',n:0},single:true});
+const storageOK=(()=>{try{localStorage.setItem('__et','1');localStorage.removeItem('__et');return true;}catch(e){return false;}})();
+function load(){if(!storageOK)return fresh();try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===2&&Array.isArray(r.done))return Object.assign(fresh(),r);}catch(e){}return fresh();}
+let warned=false;
+function save(){if(!storageOK){if(!warned){warned=true;setTimeout(()=>toast('This viewer blocks saving, so progress lasts until you close the page. Open the file in Edge or Chrome to keep it.',{timeout:7000}),0);}return true;}
+ try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+const S=load();
+let theme='light',view=null,curItem=null,curTab='all';
+const isDone=id=>S.done.includes(id);
+const dayCount=()=>S.day.d===todayStr()?S.day.n:0;
+function upNext(scope){const list=scope&&scope!=='all'?ITEMS.filter(i=>i.cat===scope):ITEMS;
+ if(S.last&&!isDone(S.last)&&list.some(i=>i.id===S.last))return byId(S.last);return list.find(i=>!isDone(i.id))||null;}
+function status(it){if(isDone(it.id))return'done';if(S.last===it.id)return'current';const n=upNext();return n&&n.id===it.id?'next':'todo';}
+const ST={done:['check','✓','Done'],current:['circle-dot','◉','In progress'],next:['arrow-right','→','Up next'],todo:['circle','○','Not started']};
+const statusHTML=st=>`${ic(ST[st][0],ST[st][1])}<span>${ST[st][2]}</span>`;
+const doneInner=id=>`${ic(isDone(id)?'check':'circle',isDone(id)?'✓':'○')}<span class="lbl">${isDone(id)?'Completed':'Mark complete'}</span>`;
+
+/* ---------- navigation that works in preview windows ---------- */
+let curPath=location.hash||'#/';
+function go(h){curPath=h;try{if(location.hash!==h)history.pushState(null,'',h);}catch(e){}route(h);}
+function sync(){const h=location.hash||'#/';if(h!==curPath){curPath=h;route(h);}}
+addEventListener('hashchange',sync);addEventListener('popstate',sync);
+function route(h){h=typeof h==='string'?h:curPath;const p=h.replace(/^#\/?/,'').split('/').filter(Boolean);closePanel(true);
+ if(p[0]==='item'&&p[1])return showItem(p[1],p[2]);
+ if(p[0]&&p[0].startsWith('practice'))return showPractice((h.split('m=')[1]||'').trim());
+ if(p[0]==='track'&&p[1])return showHome(p[1]);
+ if(p[0]==='roadmap'){showHome('all',true);return requestAnimationFrame(()=>{const el=$('.sechead');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-140,behavior:reduced()?'auto':'smooth'});});}
+ showHome('all');}
+
+/* ---------- tabs ---------- */
+const TABS=[ALL,...CATS], tablist=$('#tablist'), main=$('#main');
+tablist.innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" type="button" id="tab-${t.id}" data-tab="${t.id}" aria-selected="${i===0}" aria-controls="main" tabindex="${i===0?0:-1}" style="${cv(t.id)}" aria-keyshortcuts="Alt+${i+1}"><span class="tile">${ic(t.icon,t.fb)}</span><span class="tl">${t.short}</span></button>`).join('');
+function updateTabs(){$$('.tab',tablist).forEach(b=>{const on=view==='home'&&b.dataset.tab===curTab;b.setAttribute('aria-selected',on);b.tabIndex=(b.dataset.tab===(view==='home'?curTab:'all'))?0:-1;
+ if(on){const L=b.offsetLeft,R=L+b.offsetWidth;if(L<tablist.scrollLeft||R>tablist.scrollLeft+tablist.clientWidth)tablist.scrollLeft=L-16;}});}
+tablist.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)goTab(b.dataset.tab);});
+tablist.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;const t=$$('.tab',tablist);let i=t.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+ i=e.key==='Home'?0:e.key==='End'?t.length-1:(i+(e.key==='ArrowRight'?1:-1)+t.length)%t.length;t[i].focus();goTab(t[i].dataset.tab);});
+const goTab=id=>go(id==='all'?'#/':`#/track/${id}`);
+
+/* ---------- home ---------- */
+function homeShell(){return `<section class="hero" id="hero" aria-labelledby="heroH"><div>
+ <div class="chips">${CATS.map(c=>`<button type="button" class="chip" data-tab-go="${c.id}" style="${cv(c.id)}" aria-pressed="false">${ic(c.icon,c.fb)}${c.name}</button>`).join('')}</div>
+ <h1 class="hero-h" id="heroH"></h1><p class="hero-p" id="heroP"></p>
+ <div class="stats"><div class="stat"><span class="sv" id="st1"></span><span class="sl">Topics</span></div><div class="stat"><span class="sv" id="st2"></span><span class="sl">Complete</span></div><div class="stat"><span class="sv" id="st3"></span><span class="sl">Time left</span></div></div></div>
+ <div class="startcard" id="startCard"><div class="sc-top"><span class="eyebrow" id="scLabel">Start here</span><div class="ring" role="img" id="ringBox"><svg viewBox="0 0 80 80"><circle class="rb" cx="40" cy="40" r="34"/><circle class="rf" id="ringFg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><span id="ringTxt">0%</span></div></div>
+ <div class="sc-code" id="scCode"></div><div class="sc-title" id="scTitle"></div><div class="sc-meta" id="scMeta"></div><div class="sc-then" id="scThen"></div>
+ <button type="button" class="btn primary big" id="scBtn" data-go="#/"><span id="scBtnTxt">Start</span>${ic('arrow-right','→')}</button></div></section>
+ <div class="sechead"><h2 id="gridTitle">Roadmap</h2><p id="gridSub"></p></div><div class="cats" id="cats"></div>`;}
+function catCard(c){const its=ITEMS.filter(i=>i.cat===c.id);
+ return `<section class="card cat reveal" style="${cv(c.id)}" data-cat="${c.id}" aria-labelledby="h-${c.id}"><header class="cat-h"><span class="tile lg solid">${ic(c.icon,c.fb)}</span><div class="cat-hx"><h3 id="h-${c.id}">${c.name}</h3><span class="cat-count" data-count></span></div>
+ ${curTab==='all'?`<button type="button" class="cat-open" data-tab-go="${c.id}" aria-label="Show only ${c.name}">${ic('arrow-right','→')}</button>`:''}</header>
+ <div class="bar" role="progressbar" aria-label="${c.name} progress" aria-valuemin="0" aria-valuemax="100"><span data-bar></span></div><ol class="rows">${its.map(rowHTML).join('')}</ol></section>`;}
+function rowHTML(it){const st=status(it);
+ return `<li class="row st-${st}" data-id="${it.id}"><span class="dot" aria-hidden="true"></span><div class="row-box"><div class="row-line">
+ <button type="button" class="row-main" data-expand aria-expanded="false" aria-controls="more-${it.id}"><span class="tile">${ic(it.icon,it.fb)}</span><span class="row-tx"><span class="row-code">${it.code}<span class="stat-badge" data-status data-st="${st}">${statusHTML(st)}</span></span><span class="row-title">${esc(it.title)}</span><span class="row-meta">${it.mins} min · ${esc(it.sub)}</span></span></button>
+ <button type="button" class="row-x" data-expand aria-expanded="false" aria-controls="more-${it.id}" aria-label="Show details for ${it.code} ${esc(it.title)}">${ic('chevron-down','▾')}</button></div>
+ <div class="row-more" id="more-${it.id}" inert><div><p>${esc(it.summary)}</p><div class="row-acts"><button type="button" class="btn primary sm" data-go="#/item/${it.id}">Open topic ${ic('arrow-right','→')}</button><button type="button" class="btn ghost sm ${isDone(it.id)?'is-on':''}" data-done="${it.id}">${doneInner(it.id)}</button></div></div></div></div></li>`;}
+function applyTab(id){curTab=id;const c=cat(id);updateTabs();$('#hero').style.setProperty('--hc',`var(--cb-${id})`);
+ $('#heroH').innerHTML=c.h;$('#heroP').textContent=c.p;$$('.chip').forEach(ch=>ch.setAttribute('aria-pressed',ch.dataset.tabGo===id));
+ $('#gridTitle').textContent=id==='all'?'Roadmap':c.name;const cats=$('#cats');cats.classList.toggle('single',id!=='all');
+ cats.innerHTML=(id==='all'?CATS:[c]).map(catCard).join('');refreshAll();setupReveal();icons();}
+function showHome(tab,silent){tab=cat(tab)?tab:'all';
+ if(view!=='home'){view='home';curItem=null;document.body.className='v-home';main.innerHTML=homeShell();$('#subbar').classList.remove('show');$('#subbar').setAttribute('inert','');$('#readbar').style.scale='0 1';
+  document.title='Endur Track · OpenLink Endur';setNav();applyTab(tab);window.scrollTo(0,0);}
+ else if(tab!==curTab)applyTab(tab);else if(!silent)window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});}
+function refreshHero(){if(view!=='home')return;const list=curTab==='all'?ITEMS:ITEMS.filter(i=>i.cat===curTab);
+ const done=list.filter(i=>isDone(i.id));const left=list.filter(i=>!isDone(i.id)).reduce((a,i)=>a+i.mins,0);
+ $('#st1').textContent=list.length;$('#st2').textContent=`${done.length}/${list.length}`;$('#st3').textContent=fmtMins(left);
+ const pct=Math.round(done.length/list.length*100);$('#ringFg').setAttribute('stroke-dashoffset',(213.6*(1-pct/100)).toFixed(1));$('#ringTxt').textContent=pct+'%';$('#ringBox').setAttribute('aria-label',`${pct}% complete`);
+ const nx=upNext(curTab),sc=$('#startCard');
+ if(nx){sc.style.cssText=cv(nx.cat);const cont=S.last===nx.id;$('#scLabel').textContent=cont?'Continue':(done.length?'Up next':'Start here');
+  $('#scCode').textContent=nx.code;$('#scTitle').textContent=nx.title;$('#scMeta').textContent=`${cat(nx.cat).name} · ${nx.mins} min`;$('#scBtn').dataset.go=`#/item/${nx.id}`;$('#scBtnTxt').textContent=cont?'Continue':'Start';}
+ else{const f=list[0];sc.style.cssText=cv(f.cat);$('#scLabel').textContent='All complete';$('#scCode').textContent='✓';$('#scTitle').textContent='Every topic here is complete';$('#scMeta').textContent='Open any topic again to review it.';$('#scBtn').dataset.go=`#/item/${f.id}`;$('#scBtnTxt').textContent='Review from the start';}
+ const rest=list.filter(i=>!isDone(i.id)&&(!nx||i.id!==nx.id)).slice(0,3);
+ $('#scThen').innerHTML=rest.length?`<p class="eyebrow plain">Then</p><ol>${rest.map(i=>`<li><button type="button" data-go="#/item/${i.id}" style="${cv(i.cat)}"><span class="tile sm">${ic(i.icon,i.fb)}</span><span class="c">${i.code}</span><span class="t">${esc(i.title)}</span></button></li>`).join('')}</ol>`:'';
+ $('#gridSub').textContent=curTab==='all'?`${ITEMS.length} topics in ${CATS.length} parts · open anything, in any order`:`${list.length} topics · suggested order, nothing locked`;}
+function refreshAll(){
+ $$('.row[data-id]').forEach(r=>{const st=status(byId(r.dataset.id));r.classList.remove('st-done','st-current','st-next','st-todo');r.classList.add('st-'+st);const b=$('[data-status]',r);if(b.dataset.st!==st){b.dataset.st=st;b.innerHTML=statusHTML(st);}});
+ $$('.cat[data-cat]').forEach(card=>{const its=ITEMS.filter(i=>i.cat===card.dataset.cat);const d=its.filter(i=>isDone(i.id)).length;
+  $('[data-count]',card).textContent=`${d} of ${its.length} complete · ${fmtMins(its.reduce((a,i)=>a+i.mins,0))}`;const pct=Math.round(d/its.length*100);$('[data-bar]',card).style.width=pct+'%';$('.bar',card).setAttribute('aria-valuenow',pct);});
+ $$('[data-done]').forEach(b=>{const id=b.dataset.done;if(!id)return;b.classList.toggle('is-on',isDone(id));b.innerHTML=doneInner(id);b.setAttribute('aria-pressed',isDone(id));});
+ const hb=$('#ihead [data-status]');if(hb&&curItem){const st=status(curItem);hb.dataset.st=st;hb.innerHTML=statusHTML(st);}
+ refreshHero();const n=Math.min(dayCount(),3);$('#todayTxt').textContent=`Today ${n} of 3`;$('#todayBar').style.width=(n/3*100)+'%';
+ const nx=upNext();$('#lnkContinue').dataset.go=nx?`#/item/${nx.id}`:'#/';updateTabs();icons();}
+function setNav(){[$('#lnkHome'),$('#pbHome')].forEach(a=>view==='home'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const p=$('#lnkPractice');view==='practice'?p.setAttribute('aria-current','page'):p.removeAttribute('aria-current');}
+
+/* ---------- topic page ---------- */
+function tableHTML(t){return t?`<div class="dtable"><table><caption>${esc(t.cap)}</caption><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';}
+function secText(it,s){switch(s.id){case'overview':return it.overview.join(' ')+' '+(it.tip||'');case'ideas':return(it.ideas||[]).map(x=>x.join(': ')).join(' · ')+(it.table?' '+it.table.rows.map(r=>r.join(' ')).join(' · '):'');
+ case'flow':return it.flow.join(' → ');case'system':return(it.system||[]).map(x=>x.join(': ')).join(' · ')+(it.snippet?' '+it.snippet.code:'');case'example':return it.example.title+' — '+it.example.body.join(' ');case'check':return it.checks.map(c=>c.q).join(' · ');}}
+function secBody(it,s){switch(s.id){
+ case'overview':return `<div class="read">${it.overview.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`+(it.tip?`<p class="note">${ic('lightbulb','!')}<span>${esc(it.tip)}</span></p>`:'');
+ case'ideas':return(it.ideas?`<dl class="ideas">${it.ideas.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`:'')+tableHTML(it.table);
+ case'flow':return `<ol class="steps">${it.flow.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+ case'system':return(it.system?`<ul class="sys">${it.system.map(([n,d])=>`<li><code>${esc(n)}</code><span>${esc(d)}</span></li>`).join('')}</ul>`:'')+(it.snippet?`<div class="codebox"><div class="codebox-h"><span>${esc(it.snippet.lang)}</span><button type="button" class="btn sm" id="copyCode">${ic('copy','⧉')}<span>Copy code</span></button></div><pre><code>${esc(it.snippet.code)}</code></pre></div>`:'');
+ case'example':return `<div class="example"><h3>${esc(it.example.title)}</h3>${it.example.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+ case'check':return `<div class="qcs">${it.checks.map((c,i)=>`<div class="qc" id="qc${i}"><p class="qc-q"><span class="qn">Q${i+1}</span>${esc(c.q)}</p><button type="button" class="btn ghost sm" data-qc aria-expanded="false">${ic('eye','◎')}<span class="lbl">Show answer</span></button><div class="qc-a" inert><div><p>${ic('check','✓')}<span>${esc(c.a)}</span></p></div></div></div>`).join('')}</div>
+  ${QUIZ.some(q=>q.item===it.id)?`<button type="button" class="btn ghost" data-go="#/practice?m=${it.id}">${ic('target','◎')}<span>Practise this topic</span></button>`:''}`;}}
+function itemHTML(it){const c=cat(it.cat),idx=ITEMS.indexOf(it),nx=ITEMS[idx+1],secs=secsFor(it);
+ return `<nav class="crumbs" aria-label="Breadcrumb"><button type="button" data-go="#/track/${c.id}">${ic('arrow-left','←')}Roadmap</button><span aria-hidden="true">/</span><button type="button" class="crumb-cat" data-go="#/track/${c.id}" style="${cv(c.id)}">${c.name}</button><span aria-hidden="true">/</span><span aria-current="page">Topic ${it.code}</span></nav>
+ <div class="item-layout" style="${cv(c.id)}"><article class="item-main" id="article" aria-labelledby="ihT">
+ <header class="card ihead" id="ihead"><span class="tile xl solid">${ic(it.icon,it.fb)}</span><div><div class="ih-code">Topic ${it.code} · ${c.name}</div><h1 class="ih-title" id="ihT">${esc(it.title)}</h1><p class="ih-sub">${esc(it.sub)}</p><p class="ih-sum">${esc(it.summary)}</p>
+ <div class="ih-meta"><span class="stat-badge" data-status data-st="${status(it)}">${statusHTML(status(it))}</span><span>${ic('clock','◷')}${it.mins} min</span><span>${ic('layers','≡')}${secs.length} sections</span></div>
+ <div class="ih-acts"><button type="button" class="btn primary ${isDone(it.id)?'is-on':''}" data-done="${it.id}">${doneInner(it.id)}</button><button type="button" class="btn ghost" id="copyLink">${ic('link','⛓')}<span>Copy link</span></button></div></div></header>
+ ${secs.map((s,i)=>`<section class="card sec reveal" id="sec-${s.id}" aria-labelledby="sh-${s.id}" style="--a:var(${s.a})"><h2 class="sec-h" id="sh-${s.id}"><span class="sec-n">0${i+1}</span><span class="tile sm">${ic(s.icon,s.fb)}</span>${s.name}</h2>${secBody(it,s)}</section>`).join('')}
+ ${nx?`<button type="button" class="card nextcard lift" data-go="#/item/${nx.id}" style="${cv(nx.cat)}"><span class="tile lg">${ic(nx.icon,nx.fb)}</span><span class="nx"><span class="eyebrow">Up next</span><span class="nx-t">${nx.code} · ${esc(nx.title)}</span><span class="row-meta">${cat(nx.cat).name} · ${nx.mins} min</span></span><span class="arrow">${ic('arrow-right','→')}</span></button>`
+  :`<button type="button" class="card nextcard lift" data-go="#/"><span class="tile lg">${ic('flag','⚑')}</span><span class="nx"><span class="eyebrow">Last topic</span><span class="nx-t">Back to Home</span></span><span class="arrow">${ic('arrow-right','→')}</span></button>`}
+ </article><aside class="toc" aria-label="Contents"><p class="toc-h">On this page</p><ol>${secs.map((s,i)=>`<li><button type="button" data-sec="${s.id}" data-go="#/item/${it.id}/${s.id}"><span class="n">0${i+1}</span>${s.name}</button></li>`).join('')}</ol></aside></div>`;}
+function showItem(id,sec){const it=byId(id);
+ if(view==='item'&&curItem&&curItem.id===id){if(sec)scrollToSec(sec);return;}
+ view='item';curItem=it||null;document.body.className='v-item';setNav();
+ if(!it){main.innerHTML=`<div class="card sec" style="text-align:center"><h1 class="ih-title">That topic couldn’t be found</h1><p class="ih-sum" style="margin:12px auto">The link may be out of date.</p><button type="button" class="btn primary" data-go="#/">Go to Home</button></div>`;updateTabs();window.scrollTo(0,0);return;}
+ if(!isDone(it.id)&&S.last!==it.id){S.last=it.id;save();}
+ main.innerHTML=itemHTML(it);document.title=`${it.code} ${it.title} · Endur Track`;
+ const sb=$('#subbar');sb.style.cssText=cv(it.cat);$('#sbTile').innerHTML=ic(it.icon,it.fb);$('#sbCode').textContent=it.code;$('#sbTitle').textContent=it.title;
+ $('#sbLinks').innerHTML=secsFor(it).map(s=>`<button type="button" data-sec="${s.id}" data-go="#/item/${it.id}/${s.id}">${s.name}</button>`).join('');$('#sbDone').dataset.done=it.id;
+ window.scrollTo(0,0);refreshAll();setupReveal();onScroll();if(sec)requestAnimationFrame(()=>scrollToSec(sec));else main.focus({preventScroll:true});}
+function scrollToSec(sec){const el=$('#sec-'+sec);if(!el)return;el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});const h=$('#sh-'+sec);if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(view!=='item'||!curItem)return;const head=$('#ihead'),art=$('#article');if(!head)return;
+ const show=head.getBoundingClientRect().bottom<64,sb=$('#subbar');if(show!==sb.classList.contains('show')){sb.classList.toggle('show',show);show?sb.removeAttribute('inert'):sb.setAttribute('inert','');}
+ const r=art.getBoundingClientRect();$('#readbar').style.scale=`${Math.max(0,Math.min(1,(140-r.top)/Math.max(1,r.height-innerHeight+140)))} 1`;
+ const secs=secsFor(curItem);let a=secs[0].id;for(const s of secs){const el=$('#sec-'+s.id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)a=s.id;}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=secs[secs.length-1].id;$$('[data-sec]').forEach(b=>b.classList.toggle('active',b.dataset.sec===a));});}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});
+let obs;function setupReveal(){if(obs)obs.disconnect();if(reduced()||!('IntersectionObserver'in window))return;
+ obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);setTimeout(()=>e.target.classList.remove('pending','in'),760);}}),{rootMargin:'0px 0px -40px 0px'});
+ $$('.reveal',main).forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pending');obs.observe(el);}});}
+
+/* ---------- practice ---------- */
+let quizState={},quizFilter='';
+function showPractice(m){view='practice';curItem=null;document.body.className='v-item';quizFilter=byId(m)?m:'';$('#subbar').classList.remove('show');$('#readbar').style.scale='0 1';
+ document.title='Practice · Endur Track';setNav();updateTabs();renderPractice();window.scrollTo(0,0);}
+const quizList=()=>quizFilter?QUIZ.filter(q=>q.item===quizFilter):QUIZ;
+function quizCard(q,n){const it=byId(q.item),pick=quizState[q.id],done=pick!==undefined;
+ return `<li class="card sec quizq ${done?(pick===q.a?'ok':'bad'):''}" data-q="${q.id}" style="${cv(it.cat)}"><p class="qc-q"><span class="qn">${n+1}</span>${esc(q.q)}</p>
+ <div class="opts" role="group" aria-label="Answers">${q.o.map((o,i)=>`<button type="button" class="opt ${done&&i===q.a?'right':''} ${done&&i===pick&&pick!==q.a?'wrong':''}" data-qo="${q.id}:${i}" ${done?'aria-disabled="true"':''}><span class="ol">${'ABCD'[i]}</span>${esc(o)}${done&&i===q.a?ic('check','✓','oi'):''}${done&&i===pick&&pick!==q.a?ic('x','×','oi'):''}</button>`).join('')}</div>
+ <p class="qres" aria-live="polite">${done?(pick===q.a?'Correct.':`Not quite. The answer is ${'ABCD'[q.a]}.`)+` <button type="button" data-go="#/item/${it.id}">Open topic ${it.code}</button>`:''}</p></li>`;}
+function score(){const l=quizList(),g=l.filter(q=>quizState[q.id]!==undefined);return `${g.filter(q=>quizState[q.id]===q.a).length} of ${g.length} correct`;}
+function renderPractice(){const it=byId(quizFilter),l=quizList();
+ main.innerHTML=`<nav class="crumbs"><button type="button" data-go="#/">${ic('arrow-left','←')}Home</button><span aria-hidden="true">/</span><span aria-current="page">Practice</span></nav>
+ <header class="card ihead" style="--c:var(--hl)"><span class="tile xl solid">${ic('target','◎')}</span><div><div class="ih-code">Practice${it?' · Topic '+it.code:''}</div><h1 class="ih-title">${it?esc(it.title):'Check what you know'}</h1>
+ <p class="ih-sum">Pick an answer to see if it is right, then open the topic that explains it. Questions come from the PDF quiz.</p>
+ <div class="ih-meta"><span>${ic('check','✓')}<span id="qScore">${score()}</span></span><span>${ic('list','≡')}${l.length} questions</span></div>
+ <div class="ih-acts"><label class="vh" for="quizMod">Topic</label><select id="quizMod" class="btn ghost"><option value="">All topics</option>${ITEMS.filter(i=>QUIZ.some(q=>q.item===i.id)).map(i=>`<option value="${i.id}" ${i.id===quizFilter?'selected':''}>${i.code} · ${esc(i.title)}</option>`).join('')}</select>
+ <button type="button" class="btn ghost" id="quizReset">${ic('refresh-cw','↻')}<span>Start again</span></button></div></div></header>
+ <ol class="quiz">${l.map(quizCard).join('')}</ol>`;
+ $('#quizMod').addEventListener('change',e=>go(e.target.value?`#/practice?m=${e.target.value}`:'#/practice'));icons();}
+function answerQuiz(b){const[id,i]=b.dataset.qo.split(':');if(quizState[id]!==undefined)return;quizState[id]=+i;const q=QUIZ.find(x=>x.id===id),li=b.closest('.quizq'),n=[...li.parentNode.children].indexOf(li);
+ const t=document.createElement('div');t.innerHTML=quizCard(q,n);const nl=t.firstElementChild;li.className=nl.className;$('.opts',li).replaceWith($('.opts',nl));$('.qres',li).innerHTML=$('.qres',nl).innerHTML;$('#qScore').textContent=score();icons(li);}
+
+/* ---------- completion ---------- */
+function setDone(id,val,src){if(val&&!isDone(id)){S.done.push(id);if(S.day.d!==todayStr())S.day={d:todayStr(),n:0};S.day.n++;if(S.last===id)S.last=null;}
+ if(!val&&isDone(id)){S.done=S.done.filter(x=>x!==id);if(S.day.d===todayStr())S.day.n=Math.max(0,S.day.n-1);}
+ refreshAll();if(val&&src){src.classList.remove('pulse');void src.offsetWidth;src.classList.add('pulse');}
+ if(!save()){toast('Progress couldn’t be saved in this browser.',{label:'Try again',action:()=>save()});return;}
+ toast(`Topic ${byId(id).code} ${val?'marked complete':'marked not complete'}`,{label:'Undo',action:()=>setDone(id,!val)});}
+
+/* ---------- toasts ---------- */
+function toast(msg,{label,action,timeout=5000}={}){const box=$('#toasts'),t=document.createElement('div');t.className='toast';
+ t.innerHTML=`<span>${esc(msg)}</span>${action?`<button type="button" class="toast-btn">${esc(label)}</button>`:''}<button type="button" aria-label="Dismiss">${ic('x','×')}</button>`;
+ const kill=()=>t.remove();if(action)$('.toast-btn',t).addEventListener('click',()=>{kill();action();});t.lastElementChild.addEventListener('click',kill);
+ while(box.children.length>=2)box.firstChild.remove();box.appendChild(t);icons(t);setTimeout(kill,timeout);}
+
+/* ---------- panels ---------- */
+const scrim=$('#scrim');let openP=null,lastFocus=null;
+function openPanel(el,f){if(openP===el){f&&f.focus();return;}if(openP)closePanel(true);lastFocus=document.activeElement;openP=el;el.removeAttribute('inert');el.classList.add('open');scrim.classList.add('open');document.documentElement.style.overflow='hidden';(f||el).focus({preventScroll:true});}
+function closePanel(silent){if(!openP)return;const el=openP;openP=null;el.classList.remove('open');el.setAttribute('inert','');scrim.classList.remove('open');document.documentElement.style.overflow='';if(!silent&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
+scrim.addEventListener('click',()=>closePanel());
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!openP)return;const f=$$('button:not([disabled]),input,summary,select',openP).filter(x=>x.offsetParent!==null);if(!f.length)return;
+ if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}});
+
+/* ---------- search ---------- */
+const sq=$('#sq'),sres=$('#sres');
+const SEARCH=[...ITEMS.map(it=>({kind:'Topics',ord:0,title:`${it.code} · ${it.title}`,detail:`${cat(it.cat).name} — ${it.sub}`,icon:it.icon,fb:it.fb,cat:it.cat,href:`#/item/${it.id}`,it})),
+ ...ITEMS.flatMap(it=>secsFor(it).map(s=>({kind:'Sections',ord:1,title:`${s.name} — ${it.code} ${it.title}`,detail:secText(it,s),icon:s.icon,fb:s.fb,cat:it.cat,href:`#/item/${it.id}/${s.id}`,it}))),
+ ...TERMS.map(t=>({kind:'Library',ord:2,title:t.term,detail:t.def,icon:'book-marked',fb:'§',cat:byId(t.item).cat,term:t.id}))].map(r=>({...r,hay:(r.title+' '+r.detail).toLowerCase()}));
+let sOpts=[],sIdx=-1;
+function rx(q){const t=q.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return t.length?new RegExp(`(${t.join('|')})`,'gi'):null;}
+const hl=(text,q)=>{const r=rx(q),e=esc(text);return r?e.replace(r,'<mark>$1</mark>'):e;};
+function snip(text,q){const t=(q.trim().split(/\s+/)[0]||'').toLowerCase(),i=text.toLowerCase().indexOf(t);return i<60?text:'…'+text.slice(i-40);}
+function optHTML(o,q,i){const st=o.it?status(o.it):null;return `<button type="button" class="sopt" role="option" id="so-${i}" data-i="${i}" style="${cv(o.cat)}" aria-selected="false"><span class="tile">${ic(o.icon,o.fb)}</span><span class="so-tx"><span class="so-t">${hl(o.title,q)}</span><span class="so-d">${hl(snip(o.detail,q),q)}</span></span>${st?`<span class="stat-badge" data-st="${st}">${statusHTML(st)}</span>`:''}</button>`;}
+function renderSearch(){const q=sq.value;sOpts=[];sIdx=-1;let h='';
+ if(!q.trim()){h+=`<div class="sp-group">Keywords</div><div class="kchips">${KEYWORDS.map(k=>`<button type="button" class="kchip" data-kw="${esc(k)}">${esc(k)}</button>`).join('')}</div>`;
+  const nx=upNext();if(nx){h+=`<div class="sp-group">Up next</div>`;const o=SEARCH.find(r=>r.kind==='Topics'&&r.it===nx);sOpts.push(o);h+=optHTML(o,'',0);}
+  h+=`<div class="sp-group">Parts</div>`;CATS.forEach(c=>{const o={title:c.name,detail:c.p,icon:c.icon,fb:c.fb,cat:c.id,tab:c.id};sOpts.push(o);h+=optHTML(o,'',sOpts.length-1);});}
+ else{const toks=q.toLowerCase().split(/\s+/).filter(Boolean);const hits=SEARCH.filter(r=>toks.every(t=>r.hay.includes(t))).sort((a,b)=>(a.ord-b.ord)||((a.title.toLowerCase().includes(toks[0])?0:1)-(b.title.toLowerCase().includes(toks[0])?0:1)));
+  if(!hits.length)h=`<div class="sp-empty"><strong>No matches for “${esc(q)}”</strong>Try a table name such as ab_tran, a status such as Validated, or a shorter word.</div>`;
+  ['Topics','Sections','Library'].forEach(k=>{const g=hits.filter(r=>r.kind===k).slice(0,k==='Sections'?6:5);if(!g.length)return;h+=`<div class="sp-group">${k}</div>`;g.forEach(o=>{sOpts.push(o);h+=optHTML(o,q,sOpts.length-1);});});}
+ sres.innerHTML=h;icons(sres);if(q.trim()&&sOpts.length)setSIdx(0);}
+function setSIdx(i){const o=$$('.sopt',sres);if(!o.length)return;sIdx=(i+o.length)%o.length;o.forEach((x,j)=>{x.classList.toggle('active',j===sIdx);x.setAttribute('aria-selected',j===sIdx);});sq.setAttribute('aria-activedescendant',o[sIdx].id);o[sIdx].scrollIntoView({block:'nearest'});}
+function pickOpt(i){const o=sOpts[i];if(!o)return;closePanel(true);if(o.href)go(o.href);else if(o.term)openLibrary(o.term);else if(o.tab)goTab(o.tab);}
+function openSearch(t){if(typeof t==='string')sq.value=t;renderSearch();openPanel($('#searchPanel'),sq);sq.select();}
+sq.addEventListener('input',renderSearch);
+sq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setSIdx(sIdx+1);}else if(e.key==='ArrowUp'){e.preventDefault();setSIdx(sIdx-1);}
+ else if(e.key==='Enter'){e.preventDefault();pickOpt(sIdx<0?0:sIdx);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(sq.value){sq.value='';renderSearch();}else closePanel();}});
+sres.addEventListener('click',e=>{const k=e.target.closest('.kchip');if(k){sq.value=k.dataset.kw;renderSearch();sq.focus();return;}const o=e.target.closest('.sopt');if(o)pickOpt(+o.dataset.i);});
+$('#sClose').addEventListener('click',()=>closePanel());
+
+/* ---------- index ---------- */
+const idxQ=$('#idxQ'),idxBody=$('#idxBody');
+function renderIndex(){const q=idxQ.value.trim(),ql=q.toLowerCase(),m=t=>!ql||t.toLowerCase().includes(ql);let h='',any=false;
+ $('#idxCount').textContent=`${S.done.length} of ${ITEMS.length} topics complete`;$('#idxBar').style.width=(S.done.length/ITEMS.length*100)+'%';
+ if(view==='item'&&curItem){const s=secsFor(curItem).filter(x=>m(x.name));if(s.length){any=true;h+=`<details class="ixg" open style="${cv(curItem.cat)}"><summary>${ic('chevron-right','›','chev')}<span class="tile sm">${ic('bookmark','◆')}</span>On this page<span class="cnt">${s.length}</span></summary>${s.map(x=>`<button type="button" class="ixl" data-go="#/item/${curItem.id}/${x.id}"><span class="code">${String(secsFor(curItem).indexOf(x)+1).padStart(2,'0')}</span><span class="t">${hl(x.name,q)}</span></button>`).join('')}</details>`;}}
+ CATS.forEach(c=>{const its=ITEMS.filter(i=>i.cat===c.id&&m(`${i.code} ${i.title} ${c.name}`));if(!its.length)return;any=true;const open=!!ql||(curItem?curItem.cat===c.id:(curTab===c.id||curTab==='all'));
+  h+=`<details class="ixg" ${open?'open':''} style="${cv(c.id)}"><summary>${ic('chevron-right','›','chev')}<span class="tile sm">${ic(c.icon,c.fb)}</span>${c.name}<span class="cnt">${ITEMS.filter(i=>i.cat===c.id&&isDone(i.id)).length}/${ITEMS.filter(i=>i.cat===c.id).length}</span></summary>
+  ${its.map(i=>`<button type="button" class="ixl" data-go="#/item/${i.id}" ${curItem&&curItem.id===i.id?'aria-current="page"':''}><span class="code">${i.code}</span><span class="t">${hl(i.title,q)}</span>${isDone(i.id)?`<span class="ok">${ic('check','✓')}</span>`:''}</button>`).join('')}</details>`;});
+ if(!any)h=`<div class="sp-empty"><strong>Nothing in the index matches “${esc(q)}”</strong><p style="margin:4px 0 12px">Search also looks inside sections and Library terms.</p><button type="button" class="btn primary sm" id="idxSearchAll">${ic('search','⌕')}Search everything</button></div>`;
+ idxBody.innerHTML=h;icons(idxBody);}
+function openIndex(){renderIndex();openPanel($('#indexPanel'),idxQ);}
+idxQ.addEventListener('input',renderIndex);
+idxQ.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(idxQ.value){idxQ.value='';renderIndex();}else closePanel();}
+ else if(e.key==='Enter'){e.preventDefault();const a=$('.ixl',idxBody);if(a)a.click();else{const b=$('#idxSearchAll');b&&b.click();}}
+ else if(e.key==='ArrowDown'){e.preventDefault();const l=$$('.ixl,.ixg summary',idxBody).filter(x=>x.offsetParent);l[0]&&l[0].focus();}});
+idxBody.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const l=$$('.ixl,.ixg summary',idxBody).filter(x=>x.offsetParent);const n=l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);n<0?idxQ.focus():l[n]&&l[n].focus();});
+idxBody.addEventListener('click',e=>{if(e.target.closest('#idxSearchAll')){const q=idxQ.value;closePanel(true);openSearch(q);}});
+$('#idxClose').addEventListener('click',()=>closePanel());
+
+/* ---------- library (built once, filtered in place) ---------- */
+const libQ=$('#libQ'),libBody=$('#libBody');let libBuilt=false;
+function buildLib(){libBody.innerHTML=TERMS.map(t=>{const it=byId(t.item);return `<div class="lib-term" id="lt-${t.id}" data-hay="${esc((t.term+' '+t.def).toLowerCase())}" style="${cv(it.cat)}"><button type="button" aria-expanded="false"><span class="tile">${ic('book-marked','§')}</span><span class="lt-t">${esc(t.term)}</span>${ic('chevron-down','▾','chev')}</button><div class="lib-def" hidden><p class="lt-d">${esc(t.def)}</p><button type="button" class="lib-go" data-go="#/item/${it.id}">Open topic ${it.code} · ${esc(it.title)} ${ic('arrow-right','→')}</button></div></div>`;}).join('')+`<div class="sp-empty" id="libEmpty" hidden><strong id="libEmptyT"></strong><p style="margin:4px 0 12px">Topics may still mention it.</p><button type="button" class="btn primary sm" id="libSearchAll">${ic('search','⌕')}Search everything</button></div>`;libBuilt=true;icons(libBody);}
+function setLib(box,on){if(!box)return;box.classList.toggle('open',on);$('button',box).setAttribute('aria-expanded',on);$('.lib-def',box).hidden=!on;}
+function renderLib(){if(!libBuilt)buildLib();const q=libQ.value.trim().toLowerCase();let n=0;
+ for(const b of libBody.children){if(!b.classList.contains('lib-term'))continue;const t=TERMS.find(x=>'lt-'+x.id===b.id),show=!q||b.dataset.hay.includes(q);b.hidden=!show;if(show)n++;$('.lt-t',b).innerHTML=hl(t.term,q);$('.lt-d',b).innerHTML=hl(t.def,q);}
+ $('#libEmpty').hidden=n>0;$('#libEmptyT').textContent=`No terms match “${libQ.value}”`;}
+function openLibrary(tid){libQ.value='';renderLib();$$('.lib-term.open',libBody).forEach(b=>setLib(b,false));if(tid)setLib($('#lt-'+tid),true);openPanel($('#libPanel'),tid?$(`#lt-${tid} button`):libQ);if(tid){const el=$('#lt-'+tid);el&&el.scrollIntoView({block:'center'});}}
+libQ.addEventListener('input',renderLib);
+libQ.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(libQ.value){libQ.value='';renderLib();}else closePanel();}});
+libBody.addEventListener('click',e=>{if(e.target.closest('#libSearchAll')){const q=libQ.value;closePanel(true);openSearch(q);return;}const b=e.target.closest('.lib-term>button');if(!b)return;const box=b.parentElement,on=!box.classList.contains('open');$$('.lib-term.open',libBody).forEach(x=>{if(x!==box)setLib(x,false);});setLib(box,on);});
+$('#libClose').addEventListener('click',()=>closePanel());
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.disabled){e.preventDefault();if(openP)closePanel(true);go(g.dataset.go);}},true);
+document.addEventListener('click',e=>{const t=e.target;
+ const tg=t.closest('[data-tab-go]');if(tg){goTab(tg.dataset.tabGo);return;}
+ const dn=t.closest('[data-done]');if(dn&&dn.dataset.done){setDone(dn.dataset.done,!isDone(dn.dataset.done),dn);return;}
+ const ex=t.closest('[data-expand]');if(ex){const row=ex.closest('.row'),on=!row.classList.contains('open');row.classList.toggle('open',on);$$('[data-expand]',row).forEach(b=>b.setAttribute('aria-expanded',on));const m=$('.row-more',row);on?m.removeAttribute('inert'):m.setAttribute('inert','');return;}
+ const qb=t.closest('[data-qc]');if(qb){const qc=qb.closest('.qc'),on=!qc.classList.contains('open');qc.classList.toggle('open',on);qb.setAttribute('aria-expanded',on);$('.lbl',qb).textContent=on?'Hide answer':'Show answer';const a=$('.qc-a',qc);on?a.removeAttribute('inert'):a.setAttribute('inert','');return;}
+ const qo=t.closest('[data-qo]');if(qo){answerQuiz(qo);return;}
+ if(t.closest('#quizReset')){quizState={};renderPractice();return;}
+ if(t.closest('#copyLink')){copy(location.href.split('#')[0]+curPath,'Link copied','The link couldn’t be copied.');return;}
+ if(t.closest('#copyCode')){copy(curItem.snippet.code,'Code copied','The code couldn’t be copied. Select it and copy it manually.');}});
+async function copy(text,ok,fail){try{await navigator.clipboard.writeText(text);toast(ok);}catch(e){toast(fail);}}
+$('#btnSearch').addEventListener('click',()=>openSearch());$('#pbSearch').addEventListener('click',()=>openSearch());
+$('#btnIndex').addEventListener('click',openIndex);$('#pbIndex').addEventListener('click',openIndex);$('#btnLibrary').addEventListener('click',()=>openLibrary());
+$('#resetBtn').addEventListener('click',()=>{const prev=JSON.stringify(S);Object.assign(S,fresh(),{single:S.single});save();const t=curTab;if(view==='home'){view=null;showHome(t);}else refreshAll();
+ toast('Progress reset',{label:'Undo',action:()=>{Object.assign(S,JSON.parse(prev));save();if(view==='home'){view=null;showHome(t);}else refreshAll();}});});
+const sk=$('#singleKeys');sk.checked=S.single!==false;sk.addEventListener('change',()=>{S.single=sk.checked;save();});
+$('#btnTheme').addEventListener('click',()=>{theme=theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;$('#metaScheme').setAttribute('content',theme==='dark'?'dark':'only light');
+ const b=$('#btnTheme');b.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');b.innerHTML=ic(theme==='dark'?'sun':'moon',theme==='dark'?'☼':'◐');icons(b);});
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{const mod=isMac?e.metaKey:e.ctrlKey,k=(e.key||'').toLowerCase(),typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+ if(mod&&k==='k'){e.preventDefault();openSearch();return;}if(mod&&k==='i'){e.preventDefault();openIndex();return;}
+ if(e.altKey&&!mod&&/^Digit[1-9]$/.test(e.code)){const t=TABS[+e.code.slice(5)-1];if(t){e.preventDefault();goTab(t.id);$('#tab-'+t.id).focus();}return;}
+ if(e.key==='Escape'){if(openP){e.preventDefault();closePanel();return;}if(view==='item'&&!typing)go(curItem?`#/track/${curItem.cat}`:'#/');return;}
+ if(typing||openP)return;if(e.key==='/'&&S.single!==false&&!mod){e.preventDefault();openSearch();}});
+$$('.modk').forEach(x=>x.textContent=isMac?'⌘':'Ctrl');$('#kbdK').textContent=isMac?'⌘K':'Ctrl K';
+
+/* ---------- light glass press ---------- */
+const PRESS='button,a[href],summary';
+function glass(el,x,y){const r=el.getBoundingClientRect();if(!r.width)return;const px=x==null?r.width/2:x-r.left,py=y==null?r.height/2:y-r.top;
+ if(getComputedStyle(el).position==='static')el.style.position='relative';el.querySelectorAll(':scope>.glass').forEach(g=>g.remove());
+ const g=document.createElement('span');g.className='glass';g.setAttribute('aria-hidden','true');g.style.setProperty('--gx',px+'px');g.style.setProperty('--gy',py+'px');g.style.setProperty('--gr',(Math.hypot(Math.max(px,r.width-px),Math.max(py,r.height-py))+2)+'px');
+ el.appendChild(g);el.classList.remove('dip');void el.offsetWidth;el.classList.add('dip');clearTimeout(el._gt);el._gt=setTimeout(()=>{g.remove();el.classList.remove('dip');},480);}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el=e.target.closest(PRESS);if(el&&!el.disabled)glass(el,e.clientX,e.clientY);},{passive:true});
+document.addEventListener('keydown',e=>{if(e.repeat)return;const el=document.activeElement;if(el&&el.matches&&el.matches(PRESS)&&(e.key==='Enter'||e.key===' '))glass(el);});
+
+route(curPath);icons();
+})();
+</script>
+</body></html>
